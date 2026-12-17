@@ -77,8 +77,12 @@ class Email implements ChannelInterface {
 			$repository->add_note( $submission->id, $this->failure_note( __( 'Admin notification email could not be sent.', 'inquira' ) ), 'system' );
 		}
 
-		if ( inquira_is_enabled( 'email_customer_confirmation' ) && $submission->email && ! $this->send_customer_email( $submission ) ) {
-			$repository->add_note( $submission->id, $this->failure_note( __( 'Customer confirmation email could not be sent.', 'inquira' ) ), 'system' );
+		if ( inquira_is_enabled( 'email_customer_confirmation' ) && $submission->email ) {
+			if ( ! $this->claim_customer_email( $submission->email ) ) {
+				$repository->add_note( $submission->id, __( 'Customer confirmation email skipped: one was already sent to this address recently.', 'inquira' ), 'system' );
+			} elseif ( ! $this->send_customer_email( $submission ) ) {
+				$repository->add_note( $submission->id, $this->failure_note( __( 'Customer confirmation email could not be sent.', 'inquira' ) ), 'system' );
+			}
 		}
 
 		$url = ThankYou::get_url( $submission );
@@ -190,6 +194,27 @@ class Email implements ChannelInterface {
 		$heading = sprintf( __( 'New order request #%d', 'inquira' ), $submission->id );
 
 		return $this->send( implode( ',', $recipients ), $subject, $heading, 'emails/admin-submission.php', $submission, $headers );
+	}
+
+	/**
+	 * Allow one customer confirmation per address within the rate limit window.
+	 *
+	 * The form accepts any address, so without this anyone could make the
+	 * site send confirmation emails to a stranger over and over.
+	 *
+	 * @param string $email Customer email.
+	 * @return bool True when an email may be sent now.
+	 */
+	private function claim_customer_email( $email ) {
+		$key = 'inquira_mail_' . md5( strtolower( trim( (string) $email ) ) );
+
+		if ( false !== get_transient( $key ) ) {
+			return false;
+		}
+
+		set_transient( $key, 1, max( 1, absint( inquira_get_setting( 'rate_limit_window' ) ) ) * MINUTE_IN_SECONDS );
+
+		return true;
 	}
 
 	/**

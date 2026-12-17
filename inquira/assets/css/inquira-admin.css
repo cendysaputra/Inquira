@@ -72,6 +72,11 @@
 	color: #0a3a6b;
 }
 
+.inquira-badge-whatsapp-email {
+	background: linear-gradient(90deg, #d7f2e3, #dbe9f9);
+	color: #0a3a4b;
+}
+
 .inquira-status-new {
 	background: #fcf0c3;
 	color: #5c4400;

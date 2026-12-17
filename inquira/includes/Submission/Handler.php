@@ -97,7 +97,7 @@ class Handler {
 				'total'      => array_sum( wp_list_pluck( $items, 'subtotal' ) ),
 				'currency'   => get_woocommerce_currency(),
 				'wa_target'  => '',
-				'source_url' => isset( $raw['source_url'] ) && is_string( $raw['source_url'] ) ? esc_url_raw( $raw['source_url'] ) : '',
+				'source_url' => isset( $raw['source_url'] ) && is_string( $raw['source_url'] ) ? mb_substr( esc_url_raw( $raw['source_url'] ), 0, 2048 ) : '',
 				'utm'        => $this->sanitize_utm( isset( $raw['utm'] ) ? $raw['utm'] : array() ),
 				'ip_address' => $ip,
 				'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 255 ) : '',

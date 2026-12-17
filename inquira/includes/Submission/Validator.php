@@ -104,6 +104,11 @@ class Validator {
 	private function resolve_product_line( $product_id, array $raw ) {
 		$product = wc_get_product( $product_id );
 
+		if ( $product && $product->is_type( 'variation' ) ) {
+			$raw['variation_id'] = $product->get_id();
+			$product             = wc_get_product( $product->get_parent_id() );
+		}
+
 		if ( ! $product || 'publish' !== $product->get_status() || $product->is_type( array( 'grouped', 'external' ) ) ) {
 			return new \WP_Error( 'inquira_invalid_product', __( 'This product is not available.', 'inquira' ) );
 		}
@@ -119,11 +124,16 @@ class Validator {
 				return new \WP_Error( 'inquira_missing_variation', __( 'Please select the product options first.', 'inquira' ) );
 			}
 
-			$posted = isset( $raw['attributes'] ) && is_array( $raw['attributes'] ) ? $raw['attributes'] : array();
+			$posted  = isset( $raw['attributes'] ) && is_array( $raw['attributes'] ) ? $raw['attributes'] : array();
+			$options = $this->get_attribute_options( $product );
 
 			foreach ( $target->get_variation_attributes() as $key => $value ) {
 				if ( '' === $value && isset( $posted[ $key ] ) && is_scalar( $posted[ $key ] ) ) {
 					$value = sanitize_text_field( (string) $posted[ $key ] );
+
+					if ( '' !== $value && ! $this->is_allowed_option( $key, $value, $options ) ) {
+						return new \WP_Error( 'inquira_invalid_variation', __( 'Please select valid product options.', 'inquira' ) );
+					}
 				}
 
 				if ( '' === $value ) {
@@ -139,6 +149,19 @@ class Validator {
 
 		if ( $target->is_sold_individually() ) {
 			$quantity = 1;
+		}
+
+		/**
+		 * Maximum quantity for one product request.
+		 *
+		 * @param int         $max     Maximum quantity.
+		 * @param \WC_Product $product Product or variation.
+		 */
+		$max_quantity = (float) apply_filters( 'inquira_max_quantity', 9999, $target );
+
+		if ( $max_quantity > 0 && $quantity > $max_quantity ) {
+			/* translators: %s: maximum quantity. */
+			return new \WP_Error( 'inquira_invalid_quantity', sprintf( __( 'The maximum quantity is %s.', 'inquira' ), $max_quantity + 0 ) );
 		}
 
 		$error = $this->check_availability( $target, $quantity );
@@ -159,6 +182,44 @@ class Validator {
 				'snapshot'      => $this->build_snapshot( $target, $quantity, $variation, $subtotal ),
 			),
 		);
+	}
+
+	/**
+	 * Get the allowed options of a variable product, keyed by variation attribute key.
+	 *
+	 * @param \WC_Product $product Variable product.
+	 * @return array
+	 */
+	private function get_attribute_options( $product ) {
+		$options = array();
+
+		foreach ( (array) $product->get_variation_attributes() as $name => $values ) {
+			$key = 0 === strpos( (string) $name, 'pa_' ) ? 'attribute_' . $name : 'attribute_' . sanitize_title( (string) $name );
+
+			$options[ $key ] = array_map( 'strval', (array) $values );
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Check a posted value against the options of an "any" attribute.
+	 *
+	 * @param string $key     Variation attribute key.
+	 * @param string $value   Posted value.
+	 * @param array  $options Allowed options from get_attribute_options().
+	 * @return bool
+	 */
+	private function is_allowed_option( $key, $value, array $options ) {
+		if ( empty( $options[ $key ] ) ) {
+			return false;
+		}
+
+		if ( taxonomy_exists( str_replace( 'attribute_', '', $key ) ) ) {
+			return in_array( sanitize_title( $value ), $options[ $key ], true );
+		}
+
+		return in_array( $value, $options[ $key ], true );
 	}
 
 	/**

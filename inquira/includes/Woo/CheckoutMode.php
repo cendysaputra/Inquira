@@ -32,6 +32,43 @@ class CheckoutMode {
 		add_action( 'init', array( $this, 'remove_checkout_buttons' ), 20 );
 		add_filter( 'body_class', array( $this, 'add_body_class' ) );
 		add_action( 'template_redirect', array( $this, 'redirect_checkout' ) );
+		add_action( 'woocommerce_checkout_process', array( $this, 'block_classic_checkout' ) );
+		add_filter( 'rest_pre_dispatch', array( $this, 'block_store_api_checkout' ), 10, 3 );
+	}
+
+	/**
+	 * Refuse classic checkout submissions in replace mode.
+	 *
+	 * Hiding the checkout page is not enough: the checkout form can still be
+	 * posted to the wc-ajax=checkout endpoint directly.
+	 *
+	 * @return void
+	 * @throws \Exception When replace mode is active.
+	 */
+	public function block_classic_checkout() {
+		if ( self::is_replace() ) {
+			throw new \Exception( esc_html__( 'Online checkout is not available. Please use the order button.', 'inquira' ) );
+		}
+	}
+
+	/**
+	 * Refuse Store API checkout requests in replace mode.
+	 *
+	 * @param mixed             $result  Response to replace the requested version with.
+	 * @param \WP_REST_Server   $server  Server.
+	 * @param \WP_REST_Request  $request Request.
+	 * @return mixed
+	 */
+	public function block_store_api_checkout( $result, $server, $request ) {
+		if ( null !== $result || ! is_object( $request ) || ! method_exists( $request, 'get_route' ) || ! self::is_replace() ) {
+			return $result;
+		}
+
+		if ( 'GET' !== strtoupper( (string) $request->get_method() ) && preg_match( '#^/wc/store(/v\d+)?/checkout/?$#', (string) $request->get_route() ) ) {
+			return new \WP_Error( 'inquira_checkout_disabled', __( 'Online checkout is not available. Please use the order button.', 'inquira' ), array( 'status' => 403 ) );
+		}
+
+		return $result;
 	}
 
 	/**

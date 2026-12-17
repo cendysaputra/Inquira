@@ -468,6 +468,7 @@ function sanitize_email( $email ) { return preg_replace( '/[^a-zA-Z0-9@._+\-]/',
 function sanitize_key( $key ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) ); }
 function is_email( $email ) { return false !== filter_var( $email, FILTER_VALIDATE_EMAIL ) ? $email : false; }
 function absint( $value ) { return abs( (int) $value ); }
+function sanitize_title( $title ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( strip_tags( (string) $title ) ) ), '-' ); }
 function wp_unslash( $value ) { return $value; }
 function wc_clean( $value ) { return is_array( $value ) ? array_map( 'wc_clean', $value ) : sanitize_text_field( $value ); }
 

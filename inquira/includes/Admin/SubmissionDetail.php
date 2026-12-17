@@ -265,7 +265,7 @@ class SubmissionDetail {
 							</tr>
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Channel', 'inquira' ); ?></th>
-								<td><span class="inquira-badge inquira-badge-<?php echo esc_attr( $submission->channel ); ?>"><?php echo esc_html( inquira_get_channel_label( $submission->channel ) ); ?></span></td>
+								<td><span class="inquira-badge inquira-badge-<?php echo esc_attr( str_replace( ',', '-', $submission->channel ) ); ?>"><?php echo esc_html( inquira_get_channel_label( $submission->channel ) ); ?></span></td>
 							</tr>
 							<?php if ( $submission->wa_target ) : ?>
 								<tr>

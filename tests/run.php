@@ -524,9 +524,13 @@ test(
 	function () {
 		product(
 			array(
-				'id'   => 30,
-				'type' => 'variable',
-				'name' => 'Kaos',
+				'id'         => 30,
+				'type'       => 'variable',
+				'name'       => 'Kaos',
+				'attributes' => array(
+					'pa_color' => array( 'merah', 'biru' ),
+					'Size'     => array( 'S', 'M', 'XL' ),
+				),
 			)
 		);
 		product(
@@ -601,6 +605,108 @@ test(
 );
 
 test(
+	'"any" attributes only accept the options of the product',
+	function () {
+		product(
+			array(
+				'id'         => 30,
+				'type'       => 'variable',
+				'name'       => 'Kaos',
+				'attributes' => array(
+					'pa_color' => array( 'merah', 'biru' ),
+					'Size'     => array( 'S', 'M', 'XL' ),
+				),
+			)
+		);
+		product(
+			array(
+				'id'         => 31,
+				'parent_id'  => 30,
+				'type'       => 'variation',
+				'attributes' => array(
+					'attribute_pa_color' => '',
+					'attribute_size'     => '',
+				),
+			)
+		);
+
+		$validator = new Validator();
+		$request   = function ( $color, $size ) {
+			return array(
+				'product_id'   => 30,
+				'variation_id' => 31,
+				'attributes'   => array(
+					'attribute_pa_color' => $color,
+					'attribute_size'     => $size,
+				),
+			);
+		};
+
+		same( 'inquira_invalid_variation', $validator->resolve_lines( $request( 'merah', 'XL gratis ongkir' ) )->get_error_code(), 'free text size' );
+		same( 'inquira_invalid_variation', $validator->resolve_lines( $request( 'hijau', 'XL' ) )->get_error_code(), 'unknown color' );
+		same( 'inquira_missing_variation', $validator->resolve_lines( $request( 'merah', '' ) )->get_error_code(), 'empty size' );
+
+		$lines = $validator->resolve_lines( $request( 'biru', 'M' ) );
+
+		same( array( 'attribute_pa_color' => 'biru', 'attribute_size' => 'M' ), $lines[0]['variation'] );
+	}
+);
+
+test(
+	'a variation ID sent as product_id goes through the variable product checks',
+	function () {
+		product(
+			array(
+				'id'         => 30,
+				'type'       => 'variable',
+				'name'       => 'Kaos',
+				'attributes' => array( 'Size' => array( 'S', 'M' ) ),
+			)
+		);
+		product(
+			array(
+				'id'         => 31,
+				'parent_id'  => 30,
+				'type'       => 'variation',
+				'attributes' => array( 'attribute_size' => '' ),
+			)
+		);
+		product(
+			array(
+				'id'         => 32,
+				'parent_id'  => 30,
+				'type'       => 'variation',
+				'attributes' => array( 'attribute_size' => 'S' ),
+			)
+		);
+
+		$validator = new Validator();
+
+		same( 'inquira_missing_variation', $validator->resolve_lines( array( 'product_id' => 31 ) )->get_error_code(), '"any" option still required' );
+
+		$lines = $validator->resolve_lines( array( 'product_id' => 32 ) );
+
+		same( 32, $lines[0]['snapshot']['variation_id'] );
+		same( 30, $lines[0]['snapshot']['product_id'] );
+
+		$GLOBALS['inquira_test_products'][30]->props['status'] = 'draft';
+		same( 'inquira_invalid_product', $validator->resolve_lines( array( 'product_id' => 32 ) )->get_error_code(), 'parent status is checked' );
+	}
+);
+
+test(
+	'quantity above the maximum is refused',
+	function () {
+		product( array( 'id' => 50 ) );
+
+		$validator = new Validator();
+
+		same( 'inquira_invalid_quantity', $validator->resolve_lines( array( 'product_id' => 50, 'quantity' => '999999999' ) )->get_error_code() );
+		same( 9999.0, $validator->resolve_lines( array( 'product_id' => 50, 'quantity' => '9999' ) )[0]['quantity'] );
+	}
+);
+
+test(
 	'cart lines come from the cart, empty cart is an error',
 	function () {
 		$validator = new Validator();
@@ -646,6 +752,22 @@ test(
 		$limiter->hit( '1.1.1.1' );
 		same( true, $limiter->is_limited( '1.1.1.1' ) );
 		same( false, $limiter->is_limited( '2.2.2.2' ), 'other IP unaffected' );
+	}
+);
+
+test(
+	'rate limiter groups IPv6 addresses by /64',
+	function () {
+		option( 'rate_limit_max', 2 );
+
+		$limiter = new RateLimiter();
+
+		$limiter->hit( '2001:db8:1:2::1' );
+		$limiter->hit( '2001:db8:1:2::2' );
+
+		same( true, $limiter->is_limited( '2001:db8:1:2:ffff::9' ), 'same /64' );
+		same( false, $limiter->is_limited( '2001:db8:1:3::1' ), 'other /64' );
+		same( false, $limiter->is_limited( '203.0.113.11' ), 'IPv4 unaffected' );
 	}
 );
 
@@ -988,6 +1110,25 @@ test(
 echo "\nSubmission handler\n";
 
 test(
+	'source_url is capped at 2048 characters',
+	function () {
+		enable_whatsapp();
+		product( array( 'id' => 10 ) );
+
+		same(
+			true,
+			submit(
+				array(
+					'product_id' => 10,
+					'source_url' => 'https://shop.test/?q=' . str_repeat( 'a', 70000 ),
+				)
+			)->success
+		);
+		same( 2048, mb_strlen( ( new Repository() )->get( 1 )->source_url ) );
+	}
+);
+
+test(
 	'whatsapp submit stores the lead, creates the order, returns wa.me',
 	function () {
 		enable_whatsapp();
@@ -1251,6 +1392,33 @@ test(
 		contains( '#1', $response->data['html'] );
 		ok( ! isset( $response->data['redirect'] ), 'no redirect without a thank-you page' );
 		same( null, ( new Repository() )->get( 1 )->wa_target );
+	}
+);
+
+test(
+	'customer confirmation goes to one address at most once per rate limit window',
+	function () {
+		option( 'email_enabled', 'yes' );
+		option( 'email_recipients', 'sales@shop.test' );
+		product( array( 'id' => 10 ) );
+
+		$post = array(
+			'channel'       => 'email',
+			'product_id'    => 10,
+			'inquira_email' => 'Korban@Example.com',
+		);
+
+		same( true, submit( $post )->success );
+		$post['inquira_email'] = 'korban@example.com';
+		same( true, submit( $post )->success );
+
+		$to = wp_list_pluck( WC()->mailer()->sent, 'to' );
+
+		same( array( 'sales@shop.test', 'Korban@Example.com', 'sales@shop.test' ), $to, 'admin still gets both, customer only the first' );
+
+		$notes = ( new Repository() )->get_notes( 2 );
+
+		contains( 'already sent to this address recently', $notes[0]->content );
 	}
 );
 
@@ -1546,6 +1714,52 @@ test(
 
 		option( 'checkout_mode', 'alternative' );
 		same( false, CheckoutMode::is_replace() );
+	}
+);
+
+test(
+	'replace mode refuses classic and Store API checkout requests',
+	function () {
+		$mode    = new CheckoutMode();
+		$request = function ( $method, $route ) {
+			return new class( $method, $route ) {
+				private $method;
+				private $route;
+
+				public function __construct( $method, $route ) {
+					$this->method = $method;
+					$this->route  = $route;
+				}
+
+				public function get_method() {
+					return $this->method;
+				}
+
+				public function get_route() {
+					return $this->route;
+				}
+			};
+		};
+
+		same( null, $mode->block_store_api_checkout( null, null, $request( 'POST', '/wc/store/v1/checkout' ) ), 'alternative mode allows checkout' );
+
+		option( 'checkout_mode', 'replace' );
+		enable_whatsapp();
+
+		same( 'inquira_checkout_disabled', $mode->block_store_api_checkout( null, null, $request( 'POST', '/wc/store/v1/checkout' ) )->get_error_code() );
+		same( 'inquira_checkout_disabled', $mode->block_store_api_checkout( null, null, $request( 'POST', '/wc/store/checkout' ) )->get_error_code() );
+		same( null, $mode->block_store_api_checkout( null, null, $request( 'GET', '/wc/store/v1/checkout' ) ), 'reading the draft order is allowed' );
+		same( null, $mode->block_store_api_checkout( null, null, $request( 'POST', '/wc/store/v1/cart/add-item' ) ), 'cart stays usable' );
+
+		$thrown = false;
+
+		try {
+			$mode->block_classic_checkout();
+		} catch ( Exception $e ) {
+			$thrown = true;
+		}
+
+		ok( $thrown, 'classic checkout throws' );
 	}
 );
 

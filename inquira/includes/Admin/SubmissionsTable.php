@@ -254,7 +254,7 @@ class SubmissionsTable extends \WP_List_Table {
 	 * @return string
 	 */
 	protected function column_channel( $item ) {
-		return '<span class="inquira-badge inquira-badge-' . esc_attr( $item->channel ) . '">' . esc_html( inquira_get_channel_label( $item->channel ) ) . '</span>';
+		return '<span class="inquira-badge inquira-badge-' . esc_attr( str_replace( ',', '-', $item->channel ) ) . '">' . esc_html( inquira_get_channel_label( $item->channel ) ) . '</span>';
 	}
 
 	/**

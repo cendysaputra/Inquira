@@ -81,6 +81,29 @@ class RateLimiter {
 	 * @return string
 	 */
 	private function get_key( $ip ) {
-		return 'inquira_rl_' . md5( $ip );
+		return 'inquira_rl_' . md5( $this->normalize( $ip ) );
+	}
+
+	/**
+	 * Group IPv6 addresses by their /64 network.
+	 *
+	 * One IPv6 connection usually gets a whole /64, so limiting single
+	 * addresses would let a visitor rotate through billions of them.
+	 *
+	 * @param string $ip IP.
+	 * @return string
+	 */
+	private function normalize( $ip ) {
+		if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			return $ip;
+		}
+
+		$packed = inet_pton( $ip );
+
+		if ( false === $packed || 16 !== strlen( $packed ) ) {
+			return $ip;
+		}
+
+		return bin2hex( substr( $packed, 0, 8 ) ) . '::/64';
 	}
 }
