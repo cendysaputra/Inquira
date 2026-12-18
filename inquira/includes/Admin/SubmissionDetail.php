@@ -229,7 +229,7 @@ class SubmissionDetail {
 								<th scope="row"><?php esc_html_e( 'Page', 'inquira' ); ?></th>
 								<td>
 									<?php if ( $submission->source_url ) : ?>
-										<a href="<?php echo esc_url( $submission->source_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $submission->source_url ); ?></a>
+										<a href="<?php echo esc_url( $submission->source_url ); ?>" target="_blank" rel="noopener noreferrer nofollow"><?php echo esc_html( $submission->source_url ); ?></a>
 									<?php else : ?>
 										&mdash;
 									<?php endif; ?>

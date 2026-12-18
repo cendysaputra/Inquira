@@ -1160,11 +1160,49 @@ test(
 			submit(
 				array(
 					'product_id' => 10,
-					'source_url' => 'https://shop.test/?q=' . str_repeat( 'a', 70000 ),
+					'source_url' => 'https://shop.test/' . str_repeat( 'a', 70000 ),
 				)
 			)->success
 		);
 		same( 2048, mb_strlen( ( new Repository() )->get( 1 )->source_url ) );
+	}
+);
+
+test(
+	'source_url keeps only UTM keys and query vars and drops credentials and fragment',
+	function () {
+		enable_whatsapp();
+		product( array( 'id' => 10 ) );
+		$GLOBALS['wp'] = (object) array( 'public_query_vars' => array( 'p', 'product' ) );
+
+		$urls = array(
+			'https://user:pass@shop.test:8443/product/kopi/?token=abc&utm_source=ig&email=a%40b.c&UTM_Campaign=x&product=kopi&=utm_z#reset=1' => 'https://shop.test:8443/product/kopi/?utm_source=ig&UTM_Campaign=x&product=kopi',
+			'https://shop.test/product/kopi?session=1'   => 'https://shop.test/product/kopi',
+			'javascript:alert(1)'                         => null,
+			'ftp://shop.test/file'                        => null,
+		);
+		$id   = 0;
+
+		foreach ( $urls as $sent => $expected ) {
+			$response = submit(
+				array(
+					'product_id' => 10,
+					'source_url' => $sent,
+				)
+			);
+
+			same( true, $response->success );
+			same( $expected, ( new Repository() )->get( ++$id )->source_url, $sent );
+		}
+
+		unset( $GLOBALS['wp'] );
+	}
+);
+
+test(
+	'source_url link in admin is nofollow',
+	function () {
+		contains( 'rel="noopener noreferrer nofollow"', file_get_contents( INQUIRA_PATH . 'includes/Admin/SubmissionDetail.php' ) );
 	}
 );
 

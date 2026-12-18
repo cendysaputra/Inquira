@@ -457,6 +457,7 @@ function esc_html( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES
 function esc_attr( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' ); }
 function esc_textarea( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' ); }
 function esc_url( $url ) { return htmlspecialchars( (string) $url, ENT_QUOTES, 'UTF-8' ); }
+function wp_parse_url( $url, $component = -1 ) { return parse_url( $url, $component ); }
 function esc_url_raw( $url ) { return preg_match( '#^https?://#i', (string) $url ) ? (string) $url : ''; }
 function wp_kses_post( $html ) { return $html; }
 function wp_strip_all_tags( $text ) { return trim( strip_tags( (string) $text ) ); }

@@ -97,7 +97,7 @@ class Handler {
 				'total'      => array_sum( wp_list_pluck( $items, 'subtotal' ) ),
 				'currency'   => get_woocommerce_currency(),
 				'wa_target'  => '',
-				'source_url' => isset( $raw['source_url'] ) && is_string( $raw['source_url'] ) ? mb_substr( esc_url_raw( $raw['source_url'] ), 0, 2048 ) : '',
+				'source_url' => isset( $raw['source_url'] ) && is_string( $raw['source_url'] ) ? $this->sanitize_source_url( $raw['source_url'] ) : '',
 				'utm'        => $this->sanitize_utm( isset( $raw['utm'] ) ? $raw['utm'] : array() ),
 				'ip_address' => $ip,
 				'user_agent' => isset( $_SERVER['HTTP_USER_AGENT'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 255 ) : '',
@@ -223,6 +223,43 @@ class Handler {
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		return is_array( $body ) && ! empty( $body['success'] );
+	}
+
+	/**
+	 * Sanitize the page URL the visitor sent the form from.
+	 *
+	 * The visitor controls this value and a query string can carry tokens or
+	 * email addresses, so only UTM keys and WordPress query vars (needed for
+	 * plain permalinks) are kept. Credentials and the fragment are dropped.
+	 *
+	 * @param string $url URL.
+	 * @return string
+	 */
+	private function sanitize_source_url( $url ) {
+		$url   = esc_url_raw( $url, array( 'http', 'https' ) );
+		$parts = '' !== $url ? wp_parse_url( $url ) : false;
+
+		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
+			return '';
+		}
+
+		$clean = strtolower( $parts['scheme'] ) . '://' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . (int) $parts['port'] : '' ) . ( isset( $parts['path'] ) ? $parts['path'] : '' );
+		$keep  = isset( $GLOBALS['wp'] ) && is_object( $GLOBALS['wp'] ) && isset( $GLOBALS['wp']->public_query_vars ) ? (array) $GLOBALS['wp']->public_query_vars : array();
+		$query = array();
+
+		foreach ( explode( '&', isset( $parts['query'] ) ? $parts['query'] : '' ) as $pair ) {
+			$key = strtolower( urldecode( explode( '=', $pair, 2 )[0] ) );
+
+			if ( '' !== $key && ( 0 === strpos( $key, 'utm_' ) || in_array( $key, $keep, true ) ) ) {
+				$query[] = $pair;
+			}
+		}
+
+		if ( $query ) {
+			$clean .= '?' . implode( '&', $query );
+		}
+
+		return mb_substr( $clean, 0, 2048 );
 	}
 
 	/**
