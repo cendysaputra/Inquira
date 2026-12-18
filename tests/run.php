@@ -695,6 +695,46 @@ test(
 );
 
 test(
+	'password-protected products need the password first',
+	function () {
+		product(
+			array(
+				'id'       => 60,
+				'password' => 'secret',
+			)
+		);
+		product(
+			array(
+				'id'         => 61,
+				'type'       => 'variable',
+				'password'   => 'secret',
+				'attributes' => array( 'Size' => array( 'S' ) ),
+			)
+		);
+		product(
+			array(
+				'id'         => 62,
+				'parent_id'  => 61,
+				'type'       => 'variation',
+				'attributes' => array( 'attribute_size' => 'S' ),
+			)
+		);
+
+		$validator = new Validator();
+
+		same( 'inquira_invalid_product', $validator->resolve_lines( array( 'product_id' => 60 ) )->get_error_code() );
+		same( 'inquira_invalid_product', $validator->resolve_lines( array( 'product_id' => 62 ) )->get_error_code(), 'parent password is checked for a variation' );
+
+		$GLOBALS['inquira_test_post_password_ok'] = true;
+
+		$lines = $validator->resolve_lines( array( 'product_id' => 60 ) );
+
+		ok( is_array( $lines ), 'allowed once the visitor entered the password' );
+		same( 60, $lines[0]['snapshot']['product_id'] );
+	}
+);
+
+test(
 	'quantity above the maximum is refused',
 	function () {
 		product( array( 'id' => 50 ) );

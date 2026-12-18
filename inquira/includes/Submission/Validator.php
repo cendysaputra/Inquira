@@ -109,7 +109,7 @@ class Validator {
 			$product             = wc_get_product( $product->get_parent_id() );
 		}
 
-		if ( ! $product || 'publish' !== $product->get_status() || $product->is_type( array( 'grouped', 'external' ) ) ) {
+		if ( ! $product || 'publish' !== $product->get_status() || $product->is_type( array( 'grouped', 'external' ) ) || post_password_required( $product->get_id() ) ) {
 			return new \WP_Error( 'inquira_invalid_product', __( 'This product is not available.', 'inquira' ) );
 		}
 

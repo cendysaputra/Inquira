@@ -430,6 +430,7 @@ function inquira_test_reset() {
 	$GLOBALS['inquira_test_products']   = array();
 	$GLOBALS['inquira_test_nonce_ok']   = true;
 	$GLOBALS['inquira_test_user_id']    = 0;
+	$GLOBALS['inquira_test_post_password_ok'] = false;
 	$GLOBALS['inquira_test_wc']         = new Inquira_Test_WC();
 	$GLOBALS['inquira_test_http']       = array( 'success' => true );
 	$GLOBALS['wpdb']->reset();
@@ -519,6 +520,7 @@ function admin_url( $path = '' ) { return 'https://shop.test/wp-admin/' . $path;
 function add_query_arg( $args, $url ) { return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args ); }
 function get_permalink( $id ) { return 'https://shop.test/?page_id=' . (int) $id; }
 function get_post_status( $id ) { return 77 === (int) $id ? 'publish' : false; }
+function post_password_required( $post ) { $product = wc_get_product( (int) $post ); return $product && ! empty( $product->props['password'] ) && empty( $GLOBALS['inquira_test_post_password_ok'] ); }
 function get_current_user_id() { return $GLOBALS['inquira_test_user_id']; }
 function is_user_logged_in() { return $GLOBALS['inquira_test_user_id'] > 0; }
 function nocache_headers() {}
