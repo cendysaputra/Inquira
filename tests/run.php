@@ -1693,6 +1693,64 @@ test(
 );
 
 test(
+	'failed turnstile attempts are rate limited without calling Cloudflare again',
+	function () {
+		enable_whatsapp();
+		product( array( 'id' => 10 ) );
+		option( 'rate_limit_max', 2 );
+		option( 'turnstile_enabled', 'yes' );
+		option( 'turnstile_site_key', 'site' );
+		option( 'turnstile_secret_key', 'secret' );
+		$GLOBALS['inquira_test_http'] = array( 'success' => false );
+
+		$post = array(
+			'product_id'            => 10,
+			'cf-turnstile-response' => 'token',
+		);
+
+		same( 400, submit( $post )->status );
+		same( 400, submit( $post )->status );
+
+		$GLOBALS['inquira_test_http'] = array( 'success' => true );
+		$blocked                     = submit( $post );
+
+		same( 429, $blocked->status, 'blocked after the configured number of failures' );
+		same( 2, $GLOBALS['inquira_test_http_calls'], 'no outbound call once blocked' );
+		same( 0, row_count() );
+
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.7';
+
+		same( true, submit( $post )->success, 'other visitors unaffected' );
+	}
+);
+
+test(
+	'turnstile failures do not use up the submission limit',
+	function () {
+		enable_whatsapp();
+		product( array( 'id' => 10 ) );
+		option( 'rate_limit_max', 2 );
+		option( 'turnstile_enabled', 'yes' );
+		option( 'turnstile_site_key', 'site' );
+		option( 'turnstile_secret_key', 'secret' );
+
+		$post = array(
+			'product_id'            => 10,
+			'cf-turnstile-response' => 'token',
+		);
+
+		$GLOBALS['inquira_test_http'] = array( 'success' => false );
+		submit( $post );
+
+		$GLOBALS['inquira_test_http'] = array( 'success' => true );
+
+		same( true, submit( $post )->success );
+		same( true, submit( $post )->success );
+		same( 2, row_count() );
+	}
+);
+
+test(
 	'company is stored, searchable and copied to the order',
 	function () {
 		enable_whatsapp();

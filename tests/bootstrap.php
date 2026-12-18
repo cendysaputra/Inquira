@@ -433,6 +433,7 @@ function inquira_test_reset() {
 	$GLOBALS['inquira_test_post_password_ok'] = false;
 	$GLOBALS['inquira_test_wc']         = new Inquira_Test_WC();
 	$GLOBALS['inquira_test_http']       = array( 'success' => true );
+	$GLOBALS['inquira_test_http_calls'] = 0;
 	$GLOBALS['wpdb']->reset();
 	WC_Order::$created     = array();
 	WC_Order::$throw       = false;
@@ -529,7 +530,7 @@ function check_ajax_referer() { return $GLOBALS['inquira_test_nonce_ok']; }
 function wp_create_nonce() { return 'nonce123'; }
 function wp_send_json_success( $data = null ) { throw new Inquira_Test_Response( true, $data, 200 ); }
 function wp_send_json_error( $data = null, $status = 200 ) { throw new Inquira_Test_Response( false, $data, $status ); }
-function wp_remote_post() { return array( 'body' => json_encode( $GLOBALS['inquira_test_http'] ) ); }
+function wp_remote_post() { ++$GLOBALS['inquira_test_http_calls']; return array( 'body' => json_encode( $GLOBALS['inquira_test_http'] ) ); }
 function wp_remote_retrieve_body( $response ) { return $response['body']; }
 function number_format_i18n( $number, $decimals = 0 ) { return number_format( (float) $number, $decimals, ',', '.' ); }
 function taxonomy_exists( $taxonomy ) { return 'pa_color' === $taxonomy; }

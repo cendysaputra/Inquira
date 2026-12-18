@@ -59,11 +59,12 @@ class Handler {
 		$ip      = inquira_get_client_ip();
 		$limiter = new RateLimiter();
 
-		if ( $limiter->is_limited( $ip ) ) {
+		if ( $limiter->is_limited( $ip ) || $limiter->is_limited( $ip, 'turnstile' ) ) {
 			$this->fail( __( 'Too many requests. Please try again in a few minutes.', 'inquira' ), 429 );
 		}
 
 		if ( ! $this->verify_turnstile( $raw, $ip ) ) {
+			$limiter->hit( $ip, 'turnstile' );
 			$this->fail( __( 'Verification failed. Please try again.', 'inquira' ), 400, 'turnstile' );
 		}
 

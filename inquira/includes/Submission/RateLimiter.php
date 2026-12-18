@@ -17,15 +17,16 @@ class RateLimiter {
 	/**
 	 * Is limited.
 	 *
-	 * @param string $ip IP.
+	 * @param string $ip     IP.
+	 * @param string $bucket Counter name; empty for saved submissions.
 	 * @return bool
 	 */
-	public function is_limited( $ip ) {
+	public function is_limited( $ip, $bucket = '' ) {
 		if ( '' === $ip ) {
 			return false;
 		}
 
-		$state = get_transient( $this->get_key( $ip ) );
+		$state = get_transient( $this->get_key( $ip, $bucket ) );
 
 		return is_array( $state ) && $state['count'] >= $this->get_max() && $state['expires'] > time();
 	}
@@ -33,15 +34,16 @@ class RateLimiter {
 	/**
 	 * Record hit.
 	 *
-	 * @param string $ip IP.
+	 * @param string $ip     IP.
+	 * @param string $bucket Counter name; empty for saved submissions.
 	 * @return void
 	 */
-	public function hit( $ip ) {
+	public function hit( $ip, $bucket = '' ) {
 		if ( '' === $ip ) {
 			return;
 		}
 
-		$key   = $this->get_key( $ip );
+		$key   = $this->get_key( $ip, $bucket );
 		$state = get_transient( $key );
 
 		if ( ! is_array( $state ) || $state['expires'] <= time() ) {
@@ -77,11 +79,14 @@ class RateLimiter {
 	/**
 	 * Get key.
 	 *
-	 * @param string $ip IP.
+	 * @param string $ip     IP.
+	 * @param string $bucket Counter name.
 	 * @return string
 	 */
-	private function get_key( $ip ) {
-		return 'inquira_rl_' . md5( $this->normalize( $ip ) );
+	private function get_key( $ip, $bucket = '' ) {
+		$bucket = sanitize_key( (string) $bucket );
+
+		return 'inquira_rl_' . ( '' !== $bucket ? $bucket . '_' : '' ) . md5( $this->normalize( $ip ) );
 	}
 
 	/**
