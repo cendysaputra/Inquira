@@ -78,6 +78,26 @@ class Privacy {
 	}
 
 	/**
+	 * Query args for the submissions of one data subject.
+	 *
+	 * Matches the request email and, when a user account has that email,
+	 * submissions made while logged in to it (for example WhatsApp orders
+	 * sent without an email address). The phone number is not used, because
+	 * anyone can type someone else's number into the form.
+	 *
+	 * @param string $email Email.
+	 * @return array
+	 */
+	private function owner_args( $email ) {
+		$user = get_user_by( 'email', $email );
+
+		return array(
+			'owner_email'   => (string) $email,
+			'owner_user_id' => $user ? (int) $user->ID : 0,
+		);
+	}
+
+	/**
 	 * Export personal data.
 	 *
 	 * @param string $email Email.
@@ -85,13 +105,22 @@ class Privacy {
 	 * @return array
 	 */
 	public function export( $email, $page = 1 ) {
+		if ( '' === trim( (string) $email ) ) {
+			return array(
+				'data' => array(),
+				'done' => true,
+			);
+		}
+
 		$result = ( new Repository() )->query(
-			array(
-				'email'    => $email,
-				'orderby'  => 'id',
-				'order'    => 'ASC',
-				'per_page' => self::PER_PAGE,
-				'page'     => max( 1, (int) $page ),
+			array_merge(
+				$this->owner_args( $email ),
+				array(
+					'orderby'  => 'id',
+					'order'    => 'ASC',
+					'per_page' => self::PER_PAGE,
+					'page'     => max( 1, (int) $page ),
+				)
 			)
 		);
 		$data   = array();
@@ -168,14 +197,25 @@ class Privacy {
 	 * @return array
 	 */
 	public function erase( $email, $page = 1 ) {
+		if ( '' === trim( (string) $email ) ) {
+			return array(
+				'items_removed'  => false,
+				'items_retained' => false,
+				'messages'       => array(),
+				'done'           => true,
+			);
+		}
+
 		$repository = new Repository();
 		$result     = $repository->query(
-			array(
-				'email'    => $email,
-				'orderby'  => 'id',
-				'order'    => 'ASC',
-				'per_page' => self::PER_PAGE,
-				'page'     => 1,
+			array_merge(
+				$this->owner_args( $email ),
+				array(
+					'orderby'  => 'id',
+					'order'    => 'ASC',
+					'per_page' => self::PER_PAGE,
+					'page'     => 1,
+				)
 			)
 		);
 		$removed    = 0;

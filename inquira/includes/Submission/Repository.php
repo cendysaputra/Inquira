@@ -270,6 +270,19 @@ class Repository {
 			$params[] = (string) $args['email'];
 		}
 
+		if ( ! empty( $args['owner_email'] ) ) {
+			$user_id = isset( $args['owner_user_id'] ) ? absint( $args['owner_user_id'] ) : 0;
+
+			if ( $user_id ) {
+				$where[]  = '( email = %s OR user_id = %d )';
+				$params[] = (string) $args['owner_email'];
+				$params[] = $user_id;
+			} else {
+				$where[]  = 'email = %s';
+				$params[] = (string) $args['owner_email'];
+			}
+		}
+
 		if ( ! empty( $args['date_from'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $args['date_from'] ) ) {
 			$where[]  = 'created_at >= %s';
 			$params[] = get_gmt_from_date( $args['date_from'] . ' 00:00:00' );

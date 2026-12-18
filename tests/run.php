@@ -8,6 +8,7 @@ require __DIR__ . '/bootstrap.php';
 use Inquira\Admin\Export;
 use Inquira\Admin\Stats;
 use Inquira\Channel\WhatsApp;
+use Inquira\Privacy;
 use Inquira\Submission\Handler;
 use Inquira\Submission\RateLimiter;
 use Inquira\Submission\Repository;
@@ -1967,6 +1968,46 @@ test(
 
 		same( 0, $summary['total'] );
 		same( 0, $summary['conversion'] );
+	}
+);
+
+test(
+	'privacy exporter and eraser also find submissions of the account with that email',
+	function () {
+		$repository = new Repository();
+		$GLOBALS['inquira_test_users']['budi@example.com'] = 9;
+
+		$repository->insert( sample_data() );
+		$repository->insert(
+			sample_data(
+				array(
+					'email'   => '',
+					'user_id' => 9,
+				)
+			)
+		);
+		$repository->insert(
+			sample_data(
+				array(
+					'email' => 'other@example.com',
+					'phone' => '6281234567890',
+				)
+			)
+		);
+		$repository->insert( sample_data( array( 'email' => '' ) ) );
+
+		$privacy = new Privacy();
+		$export  = $privacy->export( 'budi@example.com' );
+
+		same( array( 'inquira-submission-1', 'inquira-submission-2' ), wp_list_pluck( $export['data'], 'item_id' ), 'same phone or no email does not match' );
+		same( array(), $privacy->export( '' )['data'], 'empty email matches nothing' );
+		same( false, $privacy->erase( '' )['items_removed'] );
+		same( 4, row_count() );
+
+		$erased = $privacy->erase( 'budi@example.com' );
+
+		same( true, $erased['items_removed'] );
+		same( array( 3, 4 ), wp_list_pluck( $repository->query( array( 'order' => 'ASC' ) )['items'], 'id' ) );
 	}
 );
 
