@@ -1962,6 +1962,23 @@ test(
 );
 
 test(
+	'channel badges have a style for single and combined channels',
+	function () {
+		$css = file_get_contents( INQUIRA_PATH . 'assets/css/inquira-admin.css' );
+
+		foreach ( array( 'whatsapp', 'email', 'whatsapp,email' ) as $channel ) {
+			contains( '.inquira-badge-' . str_replace( ',', '-', $channel ) . ' {', $css, $channel );
+		}
+
+		foreach ( array( 'SubmissionsTable.php', 'SubmissionDetail.php' ) as $file ) {
+			$source = file_get_contents( INQUIRA_PATH . 'includes/Admin/' . $file );
+
+			contains( "esc_attr( str_replace( ',', '-', $", $source, $file );
+		}
+	}
+);
+
+test(
 	'stats on an empty table do not divide by zero',
 	function () {
 		$summary = ( new Stats() )->get_summary();
