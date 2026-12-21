@@ -113,6 +113,20 @@ class Validator {
 			return new \WP_Error( 'inquira_invalid_product', __( 'This product is not available.', 'inquira' ) );
 		}
 
+		/**
+		 * Whether a product can be requested through Inquira.
+		 *
+		 * Hidden-catalog products stay available, as WooCommerce itself still
+		 * sells them through a direct link. Return false to refuse them, or any
+		 * other product, by ID.
+		 *
+		 * @param bool        $available Available.
+		 * @param \WC_Product $product   Product.
+		 */
+		if ( ! apply_filters( 'inquira_product_available', true, $product ) ) {
+			return new \WP_Error( 'inquira_invalid_product', __( 'This product is not available.', 'inquira' ) );
+		}
+
 		$target    = $product;
 		$variation = array();
 

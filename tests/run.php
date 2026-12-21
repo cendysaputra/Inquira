@@ -2335,6 +2335,29 @@ test(
 	}
 );
 
+test(
+	'A filter can refuse a product requested by ID',
+	function () {
+		enable_whatsapp();
+		product( array( 'id' => 10 ) );
+		add_filter(
+			'inquira_product_available',
+			function ( $available, $product ) {
+				return 10 !== $product->get_id();
+			},
+			10,
+			2
+		);
+
+		$response = submit( array( 'product_id' => 10 ) );
+
+		same( false, $response->success );
+		same( 422, $response->status );
+		contains( 'not available', wp_json_encode( $response->data ) );
+		same( 0, row_count() );
+	}
+);
+
 $results = $GLOBALS['inquira_results'];
 
 echo "\n" . $results['pass'] . ' passed, ' . count( $results['fail'] ) . " failed\n";
