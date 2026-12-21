@@ -58,6 +58,7 @@ function inquira_default_settings() {
 		'turnstile_enabled'           => 'no',
 		'turnstile_site_key'          => '',
 		'turnstile_secret_key'        => '',
+		'network_data_days'           => 0,
 	);
 }
 

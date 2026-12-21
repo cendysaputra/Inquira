@@ -500,6 +500,18 @@ class Settings extends \WC_Settings_Page {
 				'default' => '',
 			),
 			array(
+				'title'             => __( 'Keep IP address and user agent (days)', 'inquira' ),
+				'desc'              => __( 'After this many days the IP address and browser user agent are removed from a submission. The rest of the submission is kept. 0 keeps them.', 'inquira' ),
+				'id'                => 'inquira_network_data_days',
+				'type'              => 'number',
+				'default'           => $defaults['network_data_days'],
+				'custom_attributes' => array(
+					'min'  => 0,
+					'step' => 1,
+				),
+				'desc_tip'          => true,
+			),
+			array(
 				'type' => 'sectionend',
 				'id'   => 'inquira_antispam',
 			),
