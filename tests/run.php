@@ -2291,6 +2291,29 @@ test(
 	}
 );
 
+test(
+	'Daily cleanup follows the retention setting and stops on deactivation',
+	function () {
+		$repository = new Repository();
+		$old        = $repository->insert( sample_data() );
+		$GLOBALS['wpdb']->pdo->exec( "UPDATE wp_inquira_submissions SET created_at = '" . gmdate( 'Y-m-d H:i:s', time() - 40 * DAY_IN_SECONDS ) . "' WHERE id = {$old}" );
+
+		$privacy = new Privacy();
+		$privacy->register();
+		same( 'daily', $GLOBALS['inquira_test_cron'][ Privacy::CLEANUP_HOOK ]['recurrence'] );
+
+		same( 0, $privacy->cleanup_network_data(), 'default keeps everything' );
+		option( 'network_data_days', 60 );
+		same( 0, $privacy->cleanup_network_data(), 'not old enough' );
+		option( 'network_data_days', 30 );
+		same( 1, $privacy->cleanup_network_data() );
+		same( '', $repository->get( $old )->ip_address );
+
+		Inquira\Installer::deactivate();
+		same( false, wp_next_scheduled( Privacy::CLEANUP_HOOK ) );
+	}
+);
+
 $results = $GLOBALS['inquira_results'];
 
 echo "\n" . $results['pass'] . ' passed, ' . count( $results['fail'] ) . " failed\n";

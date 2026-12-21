@@ -17,6 +17,7 @@ define( 'INQUIRA_BASENAME', 'inquira/inquira.php' );
 define( 'INQUIRA_FILE', INQUIRA_PATH . 'inquira.php' );
 define( 'MINUTE_IN_SECONDS', 60 );
 define( 'DAY_IN_SECONDS', 86400 );
+define( 'HOUR_IN_SECONDS', 3600 );
 define( 'WC_VERSION', '11.3.1' );
 define( 'INQUIRA_TEST_TZ_OFFSET', 7 * 3600 );
 
@@ -430,6 +431,7 @@ function inquira_test_reset() {
 	$GLOBALS['inquira_test_products']   = array();
 	$GLOBALS['inquira_test_nonce_ok']   = true;
 	$GLOBALS['inquira_test_caps']       = array();
+	$GLOBALS['inquira_test_cron']       = array();
 	$GLOBALS['inquira_test_user_id']    = 0;
 	$GLOBALS['inquira_test_users']      = array();
 	$GLOBALS['inquira_test_post_password_ok'] = false;
@@ -521,6 +523,9 @@ function wp_date( $format, $timestamp = null ) { return gmdate( $format, ( null 
 function get_bloginfo() { return 'Toko &amp; Co'; }
 function locate_template() { return ''; }
 function current_user_can( $capability ) { return ! empty( $GLOBALS['inquira_test_caps'][ $capability ] ); }
+function wp_next_scheduled( $hook ) { return isset( $GLOBALS['inquira_test_cron'][ $hook ] ) ? $GLOBALS['inquira_test_cron'][ $hook ]['time'] : false; }
+function wp_schedule_event( $time, $recurrence, $hook ) { $GLOBALS['inquira_test_cron'][ $hook ] = array( 'time' => $time, 'recurrence' => $recurrence ); return true; }
+function wp_clear_scheduled_hook( $hook ) { unset( $GLOBALS['inquira_test_cron'][ $hook ] ); return 1; }
 function admin_url( $path = '' ) { return 'https://shop.test/wp-admin/' . $path; }
 function add_query_arg( $args, $url ) { return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args ); }
 function get_permalink( $id ) { return 'https://shop.test/?page_id=' . (int) $id; }

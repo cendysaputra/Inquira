@@ -18,6 +18,8 @@ class Privacy {
 
 	const PER_PAGE = 50;
 
+	const CLEANUP_HOOK = 'inquira_daily_cleanup';
+
 	/**
 	 * Register hooks.
 	 *
@@ -27,6 +29,26 @@ class Privacy {
 		add_filter( 'wp_privacy_personal_data_exporters', array( $this, 'register_exporter' ) );
 		add_filter( 'wp_privacy_personal_data_erasers', array( $this, 'register_eraser' ) );
 		add_action( 'admin_init', array( $this, 'add_policy_content' ) );
+		add_action( self::CLEANUP_HOOK, array( $this, 'cleanup_network_data' ) );
+
+		if ( function_exists( 'wp_next_scheduled' ) && ! wp_next_scheduled( self::CLEANUP_HOOK ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CLEANUP_HOOK );
+		}
+	}
+
+	/**
+	 * Remove IP addresses and user agents that are older than the setting allows.
+	 *
+	 * @return int Number of submissions cleared.
+	 */
+	public function cleanup_network_data() {
+		$days = absint( inquira_get_setting( 'network_data_days' ) );
+
+		if ( ! $days ) {
+			return 0;
+		}
+
+		return ( new Repository() )->clear_network_data( gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) );
 	}
 
 	/**

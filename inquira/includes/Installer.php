@@ -34,6 +34,10 @@ class Installer {
 	 * @return void
 	 */
 	public static function deactivate() {
+		if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
+			wp_clear_scheduled_hook( Privacy::CLEANUP_HOOK );
+		}
+
 		if ( ! function_exists( 'wc_get_orders' ) || ! function_exists( 'wc_get_order' ) ) {
 			return;
 		}
