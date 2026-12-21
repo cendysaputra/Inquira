@@ -193,11 +193,11 @@ class Handler {
 	 * @return bool
 	 */
 	private function verify_turnstile( array $raw, $ip ) {
-		$secret = (string) inquira_get_setting( 'turnstile_secret_key' );
-
-		if ( ! inquira_is_enabled( 'turnstile_enabled' ) || '' === $secret || '' === (string) inquira_get_setting( 'turnstile_site_key' ) ) {
+		if ( ! \Inquira\Frontend\Modal::is_turnstile_active() ) {
 			return true;
 		}
+
+		$secret = (string) inquira_get_setting( 'turnstile_secret_key' );
 
 		$token = isset( $raw['cf-turnstile-response'] ) && is_string( $raw['cf-turnstile-response'] ) ? sanitize_text_field( $raw['cf-turnstile-response'] ) : '';
 
