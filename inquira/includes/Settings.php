@@ -153,11 +153,12 @@ class Settings extends \WC_Settings_Page {
 				),
 			),
 			array(
-				'title'   => __( 'Create WooCommerce order', 'inquira' ),
-				'desc'    => __( 'Create an order for every submission', 'inquira' ),
-				'id'      => 'inquira_create_order',
-				'type'    => 'checkbox',
-				'default' => $defaults['create_order'],
+				'title'    => __( 'Create WooCommerce order', 'inquira' ),
+				'desc'     => __( 'Create an order for every submission', 'inquira' ),
+				'desc_tip' => __( 'Turn on Cloudflare Turnstile in the Anti-spam section as well, otherwise spam submissions become orders too.', 'inquira' ),
+				'id'       => 'inquira_create_order',
+				'type'     => 'checkbox',
+				'default'  => $defaults['create_order'],
 			),
 			array(
 				'title'   => __( 'Initial order status', 'inquira' ),
