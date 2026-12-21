@@ -21,7 +21,7 @@ msgstr ""
 #: includes/Admin/Export.php:54
 #: includes/Admin/SubmissionDetail.php:263
 #: includes/Admin/SubmissionsTable.php:73
-#: includes/Privacy.php:106
+#: includes/Privacy.php:160
 msgid "Date"
 msgstr ""
 
@@ -34,22 +34,22 @@ msgstr ""
 #: includes/Admin/Export.php:56
 #: includes/Admin/SubmissionDetail.php:267
 #: includes/Admin/SubmissionsTable.php:77
-#: includes/Privacy.php:110
+#: includes/Privacy.php:164
 msgid "Channel"
 msgstr ""
 
 #: includes/Admin/Export.php:57
 #: includes/Admin/SubmissionDetail.php:134
 #: includes/Admin/SubmissionsTable.php:74
-#: includes/Privacy.php:114
-#: includes/Settings.php:266
+#: includes/Privacy.php:168
+#: includes/Settings.php:348
 #: templates/emails/admin-submission.php:14
 msgid "Name"
 msgstr ""
 
 #: includes/Admin/Export.php:58
-#: includes/Privacy.php:118
-#: includes/Settings.php:267
+#: includes/Privacy.php:172
+#: includes/Settings.php:349
 #: templates/emails/admin-submission.php:15
 msgid "Phone"
 msgstr ""
@@ -57,54 +57,54 @@ msgstr ""
 #: includes/Admin/Export.php:59
 #: includes/Admin/SubmissionDetail.php:153
 #: includes/Admin/SubmissionsTable.php:76
-#: includes/Helpers.php:44
-#: includes/Helpers.php:176
-#: includes/Privacy.php:122
-#: includes/Settings.php:36
-#: includes/Settings.php:203
-#: includes/Settings.php:268
+#: includes/Helpers.php:45
+#: includes/Helpers.php:209
+#: includes/Privacy.php:176
+#: includes/Settings.php:102
+#: includes/Settings.php:280
+#: includes/Settings.php:350
 #: templates/emails/admin-submission.php:16
 msgid "Email"
 msgstr ""
 
 #: includes/Admin/Export.php:60
 #: includes/Admin/SubmissionDetail.php:164
-#: includes/Helpers.php:47
-#: includes/Privacy.php:126
-#: includes/Settings.php:269
+#: includes/Helpers.php:48
+#: includes/Privacy.php:180
+#: includes/Settings.php:351
 #: templates/emails/admin-submission.php:17
 msgid "Company"
 msgstr ""
 
 #: includes/Admin/Export.php:61
 #: includes/Admin/SubmissionDetail.php:169
-#: includes/Helpers.php:50
-#: includes/Privacy.php:130
-#: includes/Settings.php:270
+#: includes/Helpers.php:51
+#: includes/Privacy.php:184
+#: includes/Settings.php:352
 #: templates/emails/admin-submission.php:18
 msgid "Address"
 msgstr ""
 
 #: includes/Admin/Export.php:62
 #: includes/Admin/SubmissionDetail.php:173
-#: includes/Helpers.php:53
-#: includes/Privacy.php:134
-#: includes/Settings.php:271
+#: includes/Helpers.php:54
+#: includes/Privacy.php:188
+#: includes/Settings.php:353
 #: templates/emails/admin-submission.php:19
 msgid "Note"
 msgstr ""
 
 #: includes/Admin/Export.php:63
 #: includes/Admin/SubmissionDetail.php:181
-#: includes/Privacy.php:138
+#: includes/Privacy.php:192
 msgid "Items"
 msgstr ""
 
 #: includes/Admin/Export.php:64
 #: includes/Admin/SubmissionDetail.php:217
 #: includes/Admin/SubmissionsTable.php:78
-#: includes/Privacy.php:142
-#: templates/emails/admin-submission.php:73
+#: includes/Privacy.php:196
+#: templates/emails/admin-submission.php:78
 #: templates/emails/customer-confirmation.php:54
 #: templates/thank-you.php:38
 msgid "Total"
@@ -128,63 +128,86 @@ msgstr ""
 
 #: includes/Admin/Export.php:72
 #: includes/Admin/SubmissionDetail.php:245
-#: includes/Privacy.php:146
+#: includes/Privacy.php:200
 msgid "IP address"
 msgstr ""
 
-#: includes/Admin/Menu.php:54
-#: includes/Admin/Menu.php:168
+#: includes/Admin/Menu.php:55
+#: includes/Admin/Menu.php:146
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/Admin/Menu.php:74
+#: includes/Admin/Menu.php:196
 msgid "Inquira Submissions"
 msgstr ""
 
-#: includes/Admin/Menu.php:55
+#: includes/Admin/Menu.php:75
 #: includes/Settings.php:22
 #: includes/Woo/OrderMetabox.php:42
 msgid "Inquira"
 msgstr ""
 
-#: includes/Admin/Menu.php:92
+#: includes/Admin/Menu.php:120
 msgid "Delete the selected submission(s)? This cannot be undone."
 msgstr ""
 
-#: includes/Admin/Menu.php:118
-msgid "You do not have permission to access this page."
-msgstr ""
-
-#: includes/Admin/Menu.php:169
-#: includes/Plugin.php:148
+#: includes/Admin/Menu.php:197
+#: includes/Plugin.php:149
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Menu.php:182
+#: includes/Admin/Menu.php:204
+#: includes/Settings.php:105
+#: includes/Settings.php:413
+msgid "Shortcodes"
+msgstr ""
+
+#: includes/Admin/Menu.php:215
 msgid "Search submissions"
 msgstr ""
 
-#: includes/Admin/Menu.php:297
+#: includes/Admin/Menu.php:330
 msgid "%d submission deleted."
 msgid_plural "%d submissions deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Menu.php:300
+#: includes/Admin/Menu.php:333
 msgid "%d submission updated."
 msgid_plural "%d submissions updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Stats.php:77
-msgid "Today"
+#: includes/Admin/Menu.php:355
+msgid "Shortcode"
 msgstr ""
 
-#: includes/Admin/Stats.php:78
-msgid "Last 7 days"
+#: includes/Admin/Menu.php:356
+msgid "Description"
+msgstr ""
+
+#: includes/Admin/SpamNotice.php:64
+msgid "Inquira creates a WooCommerce order for every submission, but Cloudflare Turnstile is off, so spam submissions also become orders."
+msgstr ""
+
+#: includes/Admin/SpamNotice.php:66
+msgid "Turn on Turnstile"
 msgstr ""
 
 #: includes/Admin/Stats.php:79
+msgid "Today"
+msgstr ""
+
+#: includes/Admin/Stats.php:80
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/Admin/Stats.php:81
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/Admin/Stats.php:86
+#: includes/Admin/Stats.php:88
 msgid "Conversion rate"
 msgstr ""
 
@@ -215,9 +238,9 @@ msgstr ""
 
 #: includes/Admin/SubmissionDetail.php:143
 #: includes/Admin/SubmissionsTable.php:75
-#: includes/Helpers.php:175
-#: includes/Settings.php:35
-#: includes/Settings.php:141
+#: includes/Helpers.php:208
+#: includes/Settings.php:101
+#: includes/Settings.php:218
 msgid "WhatsApp"
 msgstr ""
 
@@ -256,7 +279,7 @@ msgid "Page"
 msgstr ""
 
 #: includes/Admin/SubmissionDetail.php:249
-#: includes/Privacy.php:150
+#: includes/Privacy.php:204
 msgid "User agent"
 msgstr ""
 
@@ -358,20 +381,56 @@ msgstr ""
 msgid "Export CSV"
 msgstr ""
 
-#: includes/Channel/Email.php:68
+#: includes/Channel/Email.php:75
+msgid "Admin notification email could not be sent: no valid admin recipient."
+msgstr ""
+
+#: includes/Channel/Email.php:77
 msgid "Admin notification email could not be sent."
 msgstr ""
 
-#: includes/Channel/Email.php:72
+#: includes/Channel/Email.php:82
+msgid "Customer confirmation email skipped: one was already sent to this address recently."
+msgstr ""
+
+#: includes/Channel/Email.php:84
 msgid "Customer confirmation email could not be sent."
 msgstr ""
 
-#: includes/Channel/Email.php:122
+#: includes/Channel/Email.php:109
+msgid "Test customer"
+msgstr ""
+
+#: includes/Channel/Email.php:114
+msgid "This is a test email sent from the Inquira settings."
+msgstr ""
+
+#: includes/Channel/Email.php:119
+msgid "Sample product"
+msgstr ""
+
+#: includes/Channel/Email.php:137
+msgid "No valid admin recipient."
+msgstr ""
+
+#: includes/Channel/Email.php:144
+msgid "[%s] Inquira test email"
+msgstr ""
+
+#: includes/Channel/Email.php:145
+msgid "Inquira test email"
+msgstr ""
+
+#: includes/Channel/Email.php:194
 msgid "New order request #%d"
 msgstr ""
 
-#: includes/Channel/Email.php:136
+#: includes/Channel/Email.php:229
 msgid "Thank you for your order request"
+msgstr ""
+
+#: includes/Channel/Email.php:282
+msgid "%1$s Error: %2$s"
 msgstr ""
 
 #: includes/Frontend/Modal.php:85
@@ -379,8 +438,8 @@ msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: includes/Frontend/Modal.php:86
-#: includes/Submission/Validator.php:119
-#: includes/Submission/Validator.php:130
+#: includes/Submission/Validator.php:138
+#: includes/Submission/Validator.php:154
 msgid "Please select the product options first."
 msgstr ""
 
@@ -392,307 +451,411 @@ msgstr ""
 msgid "Sending…"
 msgstr ""
 
-#: includes/Frontend/Modal.php:90
-msgid "Continue to WhatsApp"
-msgstr ""
-
-#: includes/Frontend/Modal.php:91
-#: templates/modal-form.php:25
-msgid "Send order"
-msgstr ""
-
-#: includes/Frontend/Modal.php:93
+#: includes/Frontend/Modal.php:89
 msgid "Opening WhatsApp…"
 msgstr ""
 
-#: includes/Frontend/Modal.php:94
+#: includes/Frontend/Modal.php:90
 msgid "Tap here if WhatsApp does not open"
 msgstr ""
 
-#: includes/Helpers.php:26
+#: includes/Frontend/Shortcode.php:36
+msgid "Order form placed directly on a page. Sends the cart contents to every enabled channel."
+msgstr ""
+
+#: includes/Frontend/Shortcode.php:40
+msgid "Order form for one product, e.g. on the front page. Works with an empty cart."
+msgstr ""
+
+#: includes/Frontend/Shortcode.php:44
+msgid "Optional title and description. buttons=\"no\" hides the submit button so an [inquira_button] on the same page submits the form."
+msgstr ""
+
+#: includes/Frontend/Shortcode.php:48
+msgid "Order button that opens the form popup for the cart."
+msgstr ""
+
+#: includes/Frontend/Shortcode.php:52
+msgid "Order button for one product."
+msgstr ""
+
+#: includes/Frontend/Shortcode.php:112
+#: includes/Submission/Validator.php:248
+#: includes/Submission/Validator.php:283
+msgid "Your cart is empty."
+msgstr ""
+
+#: includes/Helpers.php:23
+msgid "Send Order"
+msgstr ""
+
+#: includes/Helpers.php:27
 msgid "Order via WhatsApp"
 msgstr ""
 
-#: includes/Helpers.php:29
+#: includes/Helpers.php:30
 msgid "Hello {site_name}, I would like to order:\n\n{items}\n\nTotal: {total}\n\nName: {name}\nPhone: {phone}\nAddress: {address}\nNote: {note}\n\nRef: #{submission_id}"
 msgstr ""
 
-#: includes/Helpers.php:31
+#: includes/Helpers.php:32
 msgid "Order via Email"
 msgstr ""
 
-#: includes/Helpers.php:33
+#: includes/Helpers.php:34
 msgid "[{site_name}] New order request #{submission_id} from {name}"
 msgstr ""
 
-#: includes/Helpers.php:34
+#: includes/Helpers.php:35
 msgid "[{site_name}] We received your order request #{submission_id}"
 msgstr ""
 
-#: includes/Helpers.php:38
+#: includes/Helpers.php:39
 msgid "Full name"
 msgstr ""
 
-#: includes/Helpers.php:41
+#: includes/Helpers.php:42
 msgid "WhatsApp number"
 msgstr ""
 
-#: includes/Helpers.php:148
+#: includes/Helpers.php:181
 msgid "New"
 msgstr ""
 
-#: includes/Helpers.php:149
+#: includes/Helpers.php:182
 msgid "Contacted"
 msgstr ""
 
-#: includes/Helpers.php:150
+#: includes/Helpers.php:183
 msgid "Converted"
 msgstr ""
 
-#: includes/Helpers.php:151
+#: includes/Helpers.php:184
 msgid "Cancelled"
 msgstr ""
 
-#: includes/Plugin.php:121
+#: includes/Installer.php:57
+msgid "Inquira was deactivated, so this inquiry order was moved to on-hold."
+msgstr ""
+
+#: includes/Plugin.php:122
 msgid "Inquira requires WooCommerce %s or newer to be installed and active."
 msgstr ""
 
-#: includes/Plugin.php:149
+#: includes/Plugin.php:150
 msgid "Submissions"
 msgstr ""
 
-#: includes/Privacy.php:40
-#: includes/Privacy.php:55
-#: includes/Privacy.php:102
+#: includes/Privacy.php:62
+#: includes/Privacy.php:77
+#: includes/Privacy.php:156
 msgid "Inquira submissions"
 msgstr ""
 
-#: includes/Privacy.php:75
+#: includes/Privacy.php:95
 msgid "When you send an order request through our WhatsApp or email order form, we store the details you provide (name, phone number, email address, address and note), the products you requested, the page you came from, your IP address and your browser user agent, so we can process and follow up on your request."
 msgstr ""
 
-#: includes/Settings.php:34
-#: includes/Settings.php:52
+#: includes/Privacy.php:99
+msgid "The IP address and browser user agent are removed after %d day."
+msgid_plural "The IP address and browser user agent are removed after %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Settings.php:43
+msgid "Test email"
+msgstr ""
+
+#: includes/Settings.php:45
+msgid "Send test email"
+msgstr ""
+
+#: includes/Settings.php:46
+msgid "Sends a sample admin notification to the saved admin recipients through the same path as a real submission. Save your changes first."
+msgstr ""
+
+#: includes/Settings.php:53
+msgid "WordPress handed the test email for %s to the mailer without errors. If it does not arrive, check Spam, All Mail and your SMTP plugin log."
+msgstr ""
+
+#: includes/Settings.php:56
+msgid "The test email to %1$s could not be sent. Error: %2$s"
+msgstr ""
+
+#: includes/Settings.php:56
+msgid "none reported by wp_mail"
+msgstr ""
+
+#: includes/Settings.php:100
+#: includes/Settings.php:119
 msgid "General"
 msgstr ""
 
-#: includes/Settings.php:37
+#: includes/Settings.php:103
 msgid "Form"
 msgstr ""
 
-#: includes/Settings.php:38
-#: includes/Settings.php:333
+#: includes/Settings.php:104
+#: includes/Settings.php:440
 msgid "Anti-spam"
 msgstr ""
 
-#: includes/Settings.php:57
-msgid "Checkout mode"
+#: includes/Settings.php:121
+msgid "Inquira shows one order button. A submission is saved, then sent to every enabled channel: the email is sent to the admin recipients and the customer is taken to WhatsApp. A channel that is not enabled receives nothing."
 msgstr ""
 
-#: includes/Settings.php:62
-msgid "Alternative: show Inquira buttons next to the regular checkout"
-msgstr ""
-
-#: includes/Settings.php:63
-msgid "Replace: hide the regular checkout and use Inquira only"
-msgstr ""
-
-#: includes/Settings.php:67
-msgid "Button placement"
-msgstr ""
-
-#: includes/Settings.php:73
-msgid "Single product"
-msgstr ""
-
-#: includes/Settings.php:74
-msgid "Cart"
-msgstr ""
-
-#: includes/Settings.php:75
-msgid "Checkout"
-msgstr ""
-
-#: includes/Settings.php:76
-msgid "Mini cart"
-msgstr ""
-
-#: includes/Settings.php:80
-msgid "Create WooCommerce order"
-msgstr ""
-
-#: includes/Settings.php:81
-msgid "Create an order for every submission"
-msgstr ""
-
-#: includes/Settings.php:87
-msgid "Initial order status"
-msgstr ""
-
-#: includes/Settings.php:94
-msgid "Sync converted status"
-msgstr ""
-
-#: includes/Settings.php:95
-msgid "Move the linked order to Processing when a submission is marked as converted"
-msgstr ""
-
-#: includes/Settings.php:101
-msgid "Empty cart after submit"
-msgstr ""
-
-#: includes/Settings.php:102
-msgid "Empty the cart after a successful cart submission"
-msgstr ""
-
-#: includes/Settings.php:108
-msgid "Thank-you page"
-msgstr ""
-
-#: includes/Settings.php:109
-msgid "Used by the email channel. Leave empty to show the confirmation inside the form popup."
-msgstr ""
-
-#: includes/Settings.php:118
-msgid "Delete data on uninstall"
-msgstr ""
-
-#: includes/Settings.php:119
-msgid "Remove all Inquira tables and settings when the plugin is deleted"
-msgstr ""
-
-#: includes/Settings.php:146
-#: includes/Settings.php:209
-msgid "Enable"
-msgstr ""
-
-#: includes/Settings.php:147
-msgid "Enable the WhatsApp channel"
-msgstr ""
-
-#: includes/Settings.php:153
-#: includes/Settings.php:216
+#: includes/Settings.php:125
+#: includes/Settings.php:230
+#: includes/Settings.php:293
 msgid "Button label"
 msgstr ""
 
-#: includes/Settings.php:159
-msgid "Destination numbers"
+#: includes/Settings.php:126
+msgid "Used when WhatsApp and Email are both enabled. With one channel, that channel's own button label is used."
 msgstr ""
 
-#: includes/Settings.php:160
-msgid "One number per line, including the country code."
+#: includes/Settings.php:133
+msgid "Checkout mode"
 msgstr ""
 
-#: includes/Settings.php:168
-msgid "Number selection"
+#: includes/Settings.php:138
+msgid "Alternative: show Inquira buttons next to the regular checkout"
 msgstr ""
 
-#: includes/Settings.php:173
-msgid "Single: always use the first number"
+#: includes/Settings.php:139
+msgid "Replace: hide the regular checkout and use Inquira only"
 msgstr ""
 
-#: includes/Settings.php:174
-msgid "Rotate: round-robin through the numbers"
+#: includes/Settings.php:143
+msgid "Button placement"
 msgstr ""
 
-#: includes/Settings.php:175
-msgid "Random: pick a random number"
+#: includes/Settings.php:149
+msgid "Single product"
+msgstr ""
+
+#: includes/Settings.php:150
+msgid "Cart"
+msgstr ""
+
+#: includes/Settings.php:151
+msgid "Checkout"
+msgstr ""
+
+#: includes/Settings.php:152
+msgid "Mini cart"
+msgstr ""
+
+#: includes/Settings.php:156
+msgid "Create WooCommerce order"
+msgstr ""
+
+#: includes/Settings.php:157
+msgid "Create an order for every submission"
+msgstr ""
+
+#: includes/Settings.php:158
+msgid "Turn on Cloudflare Turnstile in the Anti-spam section as well, otherwise spam submissions become orders too."
+msgstr ""
+
+#: includes/Settings.php:164
+msgid "Initial order status"
+msgstr ""
+
+#: includes/Settings.php:171
+msgid "Sync converted status"
+msgstr ""
+
+#: includes/Settings.php:172
+msgid "Move the linked order to Processing when a submission is marked as converted"
+msgstr ""
+
+#: includes/Settings.php:178
+msgid "Empty cart after submit"
 msgstr ""
 
 #: includes/Settings.php:179
-msgid "Message template"
+msgid "Empty the cart after a successful cart submission"
 msgstr ""
 
-#: includes/Settings.php:180
-msgid "Placeholders: {site_name} {submission_id} {order_id} {name} {phone} {email} {company} {address} {note} {items} {items_plain} {item_count} {total_qty} {total}. Use {items_plain} for a product list without prices."
+#: includes/Settings.php:185
+msgid "Thank-you page"
 msgstr ""
 
-#: includes/Settings.php:205
-msgid "Subject placeholders: {site_name} {submission_id} {order_id} {name} {phone} {email} {company} {total}"
+#: includes/Settings.php:186
+msgid "Shown when WhatsApp is not enabled. Leave empty to show the confirmation inside the form."
 msgstr ""
 
-#: includes/Settings.php:210
-msgid "Enable the email form channel"
+#: includes/Settings.php:195
+msgid "Delete data on uninstall"
 msgstr ""
 
-#: includes/Settings.php:222
-msgid "Admin recipients"
+#: includes/Settings.php:196
+msgid "Remove all Inquira tables and settings when the plugin is deleted"
 msgstr ""
 
 #: includes/Settings.php:223
-msgid "Separate multiple addresses with commas."
+#: includes/Settings.php:286
+msgid "Enable"
 msgstr ""
 
-#: includes/Settings.php:231
-msgid "Admin subject"
+#: includes/Settings.php:224
+msgid "Enable the WhatsApp channel"
 msgstr ""
 
-#: includes/Settings.php:238
-msgid "Customer subject"
+#: includes/Settings.php:236
+msgid "Destination numbers"
+msgstr ""
+
+#: includes/Settings.php:237
+msgid "One number per line, including the country code."
 msgstr ""
 
 #: includes/Settings.php:245
+msgid "Number selection"
+msgstr ""
+
+#: includes/Settings.php:250
+msgid "Single: always use the first number"
+msgstr ""
+
+#: includes/Settings.php:251
+msgid "Rotate: round-robin through the numbers"
+msgstr ""
+
+#: includes/Settings.php:252
+msgid "Random: pick a random number"
+msgstr ""
+
+#: includes/Settings.php:256
+msgid "Message template"
+msgstr ""
+
+#: includes/Settings.php:257
+msgid "Placeholders: {site_name} {submission_id} {order_id} {name} {phone} {email} {company} {address} {note} {items} {items_plain} {item_count} {total_qty} {total} {product_links} {submission_link}. Use {items_plain} for a product list without prices, {product_links} for a link to each product and {submission_link} for the submission page in WP Admin."
+msgstr ""
+
+#: includes/Settings.php:282
+msgid "Subject placeholders: {site_name} {submission_id} {order_id} {name} {phone} {email} {company} {total}"
+msgstr ""
+
+#: includes/Settings.php:287
+msgid "Enable the email form channel"
+msgstr ""
+
+#: includes/Settings.php:299
+msgid "Admin recipients"
+msgstr ""
+
+#: includes/Settings.php:300
+msgid "Separate multiple addresses with commas."
+msgstr ""
+
+#: includes/Settings.php:313
+msgid "Admin subject"
+msgstr ""
+
+#: includes/Settings.php:320
+msgid "Customer subject"
+msgstr ""
+
+#: includes/Settings.php:327
 msgid "Customer confirmation"
 msgstr ""
 
-#: includes/Settings.php:246
+#: includes/Settings.php:328
 msgid "Send a confirmation email to the customer"
 msgstr ""
 
-#: includes/Settings.php:276
+#: includes/Settings.php:358
 msgid "Form fields"
 msgstr ""
 
-#: includes/Settings.php:278
-msgid "Name and phone are always required for WhatsApp. Email is always required for the email channel. Use the [inquira_form] shortcode to show the form directly on a page."
-msgstr ""
-
-#: includes/Settings.php:286
-msgid "Show this field"
-msgstr ""
-
-#: includes/Settings.php:293
-msgid "Required"
-msgstr ""
-
-#: includes/Settings.php:301
-msgid "%s label"
-msgstr ""
-
-#: includes/Settings.php:308
-msgid "%s placeholder"
-msgstr ""
-
-#: includes/Settings.php:335
-msgid "The honeypot field is always active."
-msgstr ""
-
-#: includes/Settings.php:339
-msgid "Rate limit: submissions"
-msgstr ""
-
-#: includes/Settings.php:340
-msgid "Maximum submissions per IP address within the time window."
-msgstr ""
-
-#: includes/Settings.php:351
-msgid "Rate limit: window (minutes)"
-msgstr ""
-
-#: includes/Settings.php:361
-msgid "Cloudflare Turnstile"
-msgstr ""
-
-#: includes/Settings.php:362
-msgid "Protect the form with Cloudflare Turnstile"
+#: includes/Settings.php:360
+msgid "Name and phone are always required while WhatsApp is enabled. Email is required only when Email is the sole enabled channel. See the Shortcodes section to show the form directly on a page."
 msgstr ""
 
 #: includes/Settings.php:368
-msgid "Turnstile site key"
+msgid "Show this field"
 msgstr ""
 
 #: includes/Settings.php:375
+msgid "Required"
+msgstr ""
+
+#: includes/Settings.php:383
+msgid "%s label"
+msgstr ""
+
+#: includes/Settings.php:390
+msgid "%s placeholder"
+msgstr ""
+
+#: includes/Settings.php:415
+msgid "Paste a shortcode into any page, post or page builder text block."
+msgstr ""
+
+#: includes/Settings.php:442
+msgid "The honeypot field is always active."
+msgstr ""
+
+#: includes/Settings.php:446
+msgid "Rate limit: submissions"
+msgstr ""
+
+#: includes/Settings.php:447
+msgid "Maximum submissions per IP address within the time window."
+msgstr ""
+
+#: includes/Settings.php:458
+msgid "Rate limit: window (minutes)"
+msgstr ""
+
+#: includes/Settings.php:468
+msgid "Visitor IP source"
+msgstr ""
+
+#: includes/Settings.php:469
+msgid "Used by the rate limit. Keep \"Direct connection\" unless the site is behind Cloudflare or another proxy; otherwise every visitor shares the proxy IP. Never pick a header your server does not set, because visitors can forge it."
+msgstr ""
+
+#: includes/Settings.php:474
+msgid "Direct connection (REMOTE_ADDR)"
+msgstr ""
+
+#: includes/Settings.php:475
+msgid "Cloudflare (CF-Connecting-IP)"
+msgstr ""
+
+#: includes/Settings.php:476
+msgid "Proxy: X-Real-IP"
+msgstr ""
+
+#: includes/Settings.php:477
+msgid "Proxy: X-Forwarded-For (last entry)"
+msgstr ""
+
+#: includes/Settings.php:482
+msgid "Cloudflare Turnstile"
+msgstr ""
+
+#: includes/Settings.php:483
+msgid "Protect the form with Cloudflare Turnstile"
+msgstr ""
+
+#: includes/Settings.php:489
+msgid "Turnstile site key"
+msgstr ""
+
+#: includes/Settings.php:496
 msgid "Turnstile secret key"
+msgstr ""
+
+#: includes/Settings.php:503
+msgid "Keep IP address and user agent (days)"
+msgstr ""
+
+#: includes/Settings.php:504
+msgid "After this many days the IP address and browser user agent are removed from a submission. The rest of the submission is kept. 0 keeps them."
 msgstr ""
 
 #: includes/Submission/Handler.php:50
@@ -704,10 +867,11 @@ msgid "Your request could not be processed."
 msgstr ""
 
 #: includes/Submission/Handler.php:63
+#: includes/Submission/Handler.php:120
 msgid "Too many requests. Please try again in a few minutes."
 msgstr ""
 
-#: includes/Submission/Handler.php:67
+#: includes/Submission/Handler.php:68
 msgid "Verification failed. Please try again."
 msgstr ""
 
@@ -715,11 +879,11 @@ msgstr ""
 msgid "This order method is not available."
 msgstr ""
 
-#: includes/Submission/Handler.php:121
+#: includes/Submission/Handler.php:128
 msgid "We could not save your request. Please try again."
 msgstr ""
 
-#: includes/Submission/Handler.php:149
+#: includes/Submission/Handler.php:154
 msgid "Order could not be created: %s"
 msgstr ""
 
@@ -739,25 +903,34 @@ msgstr ""
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/Submission/Validator.php:108
+#: includes/Submission/Validator.php:113
+#: includes/Submission/Validator.php:127
 msgid "This product is not available."
 msgstr ""
 
-#: includes/Submission/Validator.php:173
-#: includes/Submission/Validator.php:208
-msgid "Your cart is empty."
+#: includes/Submission/Validator.php:149
+msgid "Please select valid product options."
 msgstr ""
 
-#: includes/Submission/Validator.php:224
+#: includes/Submission/Validator.php:178
+msgid "The maximum quantity is %s."
+msgstr ""
+
+#: includes/Submission/Validator.php:299
 msgid "\"%s\" cannot be purchased."
 msgstr ""
 
-#: includes/Submission/Validator.php:229
+#: includes/Submission/Validator.php:304
 msgid "\"%s\" is out of stock."
 msgstr ""
 
-#: includes/Submission/Validator.php:234
+#: includes/Submission/Validator.php:309
 msgid "There is not enough stock for \"%s\"."
+msgstr ""
+
+#: includes/Woo/CheckoutMode.php:50
+#: includes/Woo/CheckoutMode.php:68
+msgid "Online checkout is not available. Please use the order button."
 msgstr ""
 
 #: includes/Woo/OrderBridge.php:81
@@ -773,7 +946,7 @@ msgid "Channel:"
 msgstr ""
 
 #: includes/Woo/OrderMetabox.php:73
-#: templates/emails/admin-submission.php:83
+#: templates/emails/admin-submission.php:89
 msgid "View submission #%d"
 msgstr ""
 
@@ -801,20 +974,28 @@ msgstr ""
 msgid "We have received your order request. Your reference number is %s. We will contact you shortly to confirm it."
 msgstr ""
 
-#: templates/form-fields.php:27
+#: templates/form-fields.php:26
 msgid "(optional)"
 msgstr ""
 
-#: templates/form-fields.php:55
+#: templates/form-fields.php:59
 msgid "Website"
 msgstr ""
 
-#: templates/modal-form.php:15
+#: templates/modal-form.php:17
 msgid "Complete your order"
 msgstr ""
 
-#: templates/modal-form.php:16
+#: templates/modal-form.php:18
 msgid "Close"
+msgstr ""
+
+#: templates/modal-form.php:30
+msgid "Continue to WhatsApp"
+msgstr ""
+
+#: templates/modal-form.php:32
+msgid "Send order"
 msgstr ""
 
 #: templates/thank-you.php:14
@@ -824,4 +1005,3 @@ msgstr ""
 #: templates/thank-you.php:19
 msgid "Your reference number is %s. We will contact you shortly to confirm your order."
 msgstr ""
-
