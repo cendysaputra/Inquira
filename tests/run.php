@@ -2245,6 +2245,34 @@ test(
 	}
 );
 
+test(
+	'Admin is warned when orders are created without Turnstile',
+	function () {
+		$GLOBALS['inquira_test_caps']['manage_woocommerce'] = true;
+		$_GET = array( 'page' => 'inquira-submissions' );
+		option( 'create_order', 'yes' );
+
+		ob_start();
+		( new Inquira\Admin\SpamNotice() )->render();
+		contains( 'spam submissions also become orders', ob_get_clean() );
+
+		option( 'turnstile_enabled', 'yes' );
+		option( 'turnstile_site_key', 'site' );
+		option( 'turnstile_secret_key', 'secret' );
+		ob_start();
+		( new Inquira\Admin\SpamNotice() )->render();
+		same( '', ob_get_clean(), 'with Turnstile' );
+
+		option( 'turnstile_enabled', 'no' );
+		$_GET = array( 'page' => 'wc-orders' );
+		ob_start();
+		( new Inquira\Admin\SpamNotice() )->render();
+		same( '', ob_get_clean(), 'other screen' );
+
+		$_GET = array();
+	}
+);
+
 $results = $GLOBALS['inquira_results'];
 
 echo "\n" . $results['pass'] . ' passed, ' . count( $results['fail'] ) . " failed\n";

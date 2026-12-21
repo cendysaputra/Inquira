@@ -46,7 +46,14 @@ sort( $registered );
 if ( 'ok' === $mode ) {
 	$expected = array( 'wp_ajax_inquira_submit', 'wp_ajax_nopriv_inquira_submit', 'admin_menu', 'woocommerce_get_settings_pages', 'shortcode:inquira_button', 'wc_order_statuses' );
 	$missing  = array_diff( $expected, $registered );
-	$pass     = empty( $missing ) && ! in_array( 'admin_notices', $registered, true );
+	$notices  = isset( $hooks['admin_notices'] ) ? $hooks['admin_notices'] : array();
+	$gated    = array_filter(
+		$notices,
+		function ( $callback ) {
+			return is_array( $callback ) && 'render_requirement_notice' === $callback[1];
+		}
+	);
+	$pass     = empty( $missing ) && empty( $gated );
 	$detail   = $missing ? 'missing: ' . implode( ', ', $missing ) : count( $registered ) . ' hooks registered';
 } else {
 	$pass   = array( 'admin_notices', 'init' ) === $registered;

@@ -429,6 +429,7 @@ function inquira_test_reset() {
 	$GLOBALS['inquira_test_actions']    = array();
 	$GLOBALS['inquira_test_products']   = array();
 	$GLOBALS['inquira_test_nonce_ok']   = true;
+	$GLOBALS['inquira_test_caps']       = array();
 	$GLOBALS['inquira_test_user_id']    = 0;
 	$GLOBALS['inquira_test_users']      = array();
 	$GLOBALS['inquira_test_post_password_ok'] = false;
@@ -519,6 +520,7 @@ function get_date_from_gmt( $date, $format = 'Y-m-d H:i:s' ) { return gmdate( $f
 function wp_date( $format, $timestamp = null ) { return gmdate( $format, ( null === $timestamp ? time() : $timestamp ) + INQUIRA_TEST_TZ_OFFSET ); }
 function get_bloginfo() { return 'Toko &amp; Co'; }
 function locate_template() { return ''; }
+function current_user_can( $capability ) { return ! empty( $GLOBALS['inquira_test_caps'][ $capability ] ); }
 function admin_url( $path = '' ) { return 'https://shop.test/wp-admin/' . $path; }
 function add_query_arg( $args, $url ) { return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args ); }
 function get_permalink( $id ) { return 'https://shop.test/?page_id=' . (int) $id; }

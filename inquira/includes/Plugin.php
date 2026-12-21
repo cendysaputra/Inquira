@@ -78,6 +78,7 @@ class Plugin {
 		if ( is_admin() ) {
 			( new Woo\OrderMetabox() )->register();
 			( new Admin\Menu() )->register();
+			( new Admin\SpamNotice() )->register();
 		}
 	}
 
