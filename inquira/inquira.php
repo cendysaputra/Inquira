@@ -48,6 +48,7 @@ spl_autoload_register(
 require_once INQUIRA_PATH . 'includes/Helpers.php';
 
 register_activation_hook( __FILE__, array( 'Inquira\\Installer', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Inquira\\Installer', 'deactivate' ) );
 
 add_action(
 	'before_woocommerce_init',

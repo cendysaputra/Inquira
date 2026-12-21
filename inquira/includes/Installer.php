@@ -25,6 +25,37 @@ class Installer {
 	}
 
 	/**
+	 * Deactivate plugin.
+	 *
+	 * Orders that still carry the Inquira status would disappear from the
+	 * order list once the status is no longer registered, so they are moved
+	 * to on-hold first. Only WooCommerce CRUD is used, so this is HPOS-safe.
+	 *
+	 * @return void
+	 */
+	public static function deactivate() {
+		if ( ! function_exists( 'wc_get_orders' ) || ! function_exists( 'wc_get_order' ) ) {
+			return;
+		}
+
+		$ids = wc_get_orders(
+			array(
+				'status' => array( 'wc-' . Woo\OrderStatus::STATUS ),
+				'limit'  => -1,
+				'return' => 'ids',
+			)
+		);
+
+		foreach ( (array) $ids as $id ) {
+			$order = wc_get_order( $id );
+
+			if ( $order && $order->has_status( Woo\OrderStatus::STATUS ) ) {
+				$order->update_status( 'on-hold', __( 'Inquira was deactivated, so this inquiry order was moved to on-hold.', 'inquira' ) );
+			}
+		}
+	}
+
+	/**
 	 * Maybe upgrade.
 	 *
 	 * @return void

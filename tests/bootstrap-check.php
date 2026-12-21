@@ -14,6 +14,7 @@ function plugin_dir_path( $file ) { return dirname( $file ) . '/'; }
 function plugin_dir_url() { return 'https://shop.test/wp-content/plugins/inquira/'; }
 function plugin_basename() { return 'inquira/inquira.php'; }
 function register_activation_hook() {}
+function register_deactivation_hook() {}
 function add_action( $tag, $callback ) { $GLOBALS['hooks'][ $tag ][] = $callback; }
 function add_filter( $tag, $callback ) { $GLOBALS['hooks'][ $tag ][] = $callback; }
 function add_shortcode( $tag ) { $GLOBALS['hooks'][ 'shortcode:' . $tag ][] = true; }

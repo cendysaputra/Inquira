@@ -2229,6 +2229,22 @@ test(
 	}
 );
 
+test(
+	'Deactivation moves inquiry orders to on-hold so they stay visible',
+	function () {
+		$inquiry = wc_create_order();
+		$inquiry->set_status( OrderStatus::STATUS );
+		$paid = wc_create_order();
+		$paid->set_status( 'processing' );
+
+		Inquira\Installer::deactivate();
+
+		same( 'on-hold', $inquiry->get_status() );
+		same( 'processing', $paid->get_status() );
+		contains( 'deactivated', end( $inquiry->notes ) );
+	}
+);
+
 $results = $GLOBALS['inquira_results'];
 
 echo "\n" . $results['pass'] . ' passed, ' . count( $results['fail'] ) . " failed\n";

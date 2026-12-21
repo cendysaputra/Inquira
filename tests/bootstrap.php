@@ -547,6 +547,11 @@ function wp_enqueue_script() {}
 function WC() { return $GLOBALS['inquira_test_wc']; }
 function wc_get_product( $id ) { return isset( $GLOBALS['inquira_test_products'][ $id ] ) ? $GLOBALS['inquira_test_products'][ $id ] : false; }
 function wc_get_order( $id ) { return isset( WC_Order::$created[ $id ] ) ? WC_Order::$created[ $id ] : false; }
+function wc_get_orders( $args = array() ) {
+	$statuses = isset( $args['status'] ) ? array_map( function ( $status ) { return preg_replace( '/^wc-/', '', $status ); }, (array) $args['status'] ) : array();
+	$orders   = array_values( array_filter( WC_Order::$created, function ( $order ) use ( $statuses ) { return ! $statuses || in_array( $order->get_status(), $statuses, true ); } ) );
+	return isset( $args['return'] ) && 'ids' === $args['return'] ? array_map( function ( $order ) { return $order->get_id(); }, $orders ) : $orders;
+}
 function wc_create_order( $args = array() ) { $order = new WC_Order( $args ); $order->save(); return $order; }
 function wc_get_order_statuses() { return apply_filters( 'wc_order_statuses', array( 'wc-pending' => 'Pending payment', 'wc-processing' => 'Processing', 'wc-completed' => 'Completed' ) ); }
 function wc_get_price_including_tax( $product, $args = array() ) { return $product->get_price() * ( isset( $args['qty'] ) ? $args['qty'] : 1 ); }
