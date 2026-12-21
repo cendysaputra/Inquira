@@ -116,14 +116,17 @@ class Handler {
 		 */
 		do_action( 'inquira_before_submission_save', $data );
 
+		if ( ! $limiter->reserve( $ip ) ) {
+			$this->fail( __( 'Too many requests. Please try again in a few minutes.', 'inquira' ), 429 );
+		}
+
 		$repository    = new Repository();
 		$submission_id = $repository->insert( $data );
 
 		if ( ! $submission_id ) {
+			$limiter->release( $ip );
 			$this->fail( __( 'We could not save your request. Please try again.', 'inquira' ), 500 );
 		}
-
-		$limiter->hit( $ip );
 
 		/**
 		 * Submission created action.

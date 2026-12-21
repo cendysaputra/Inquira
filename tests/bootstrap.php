@@ -528,6 +528,7 @@ function get_option( $key, $default = false ) { return array_key_exists( $key, $
 function update_option( $key, $value ) { $GLOBALS['inquira_test_options'][ $key ] = $value; return true; }
 function get_transient( $key ) { return isset( $GLOBALS['inquira_test_transients'][ $key ] ) ? $GLOBALS['inquira_test_transients'][ $key ] : false; }
 function set_transient( $key, $value ) { $GLOBALS['inquira_test_transients'][ $key ] = $value; return true; }
+function delete_transient( $key ) { unset( $GLOBALS['inquira_test_transients'][ $key ] ); return true; }
 
 // Misc WordPress.
 function is_wp_error( $thing ) { return $thing instanceof WP_Error; }

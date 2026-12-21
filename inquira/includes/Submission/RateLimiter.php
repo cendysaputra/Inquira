@@ -113,6 +113,11 @@ class RateLimiter {
 
 		--$state['count'];
 
+		if ( $state['count'] < 1 ) {
+			delete_transient( $key );
+			return;
+		}
+
 		set_transient( $key, $state, max( 1, $state['expires'] - time() ) );
 	}
 
