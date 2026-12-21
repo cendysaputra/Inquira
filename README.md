@@ -296,7 +296,7 @@ php tests/bootstrap-check.php old
 php tests/bootstrap-check.php ok
 ```
 
-Test memakai stub WordPress/WooCommerce dan SQLite in-memory, jadi tidak butuh instalasi WordPress.
+Test memakai stub WordPress/WooCommerce dan SQLite in-memory, jadi tidak butuh instalasi WordPress. GitHub Actions menjalankan perintah yang sama di PHP 7.4 sampai 8.4 untuk setiap push ke `main` dan setiap pull request.
 
 ## Lisensi
 
