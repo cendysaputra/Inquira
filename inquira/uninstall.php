@@ -7,6 +7,8 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+wp_clear_scheduled_hook( 'inquira_daily_cleanup' );
+
 if ( 'yes' !== get_option( 'inquira_delete_data_on_uninstall', 'no' ) ) {
 	return;
 }
