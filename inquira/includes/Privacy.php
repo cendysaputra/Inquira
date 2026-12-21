@@ -91,12 +91,15 @@ class Privacy {
 			return;
 		}
 
-		wp_add_privacy_policy_content(
-			'Inquira',
-			wp_kses_post(
-				'<p>' . __( 'When you send an order request through our WhatsApp or email order form, we store the details you provide (name, phone number, email address, address and note), the products you requested, the page you came from, your IP address and your browser user agent, so we can process and follow up on your request.', 'inquira' ) . '</p>'
-			)
-		);
+		$days = absint( inquira_get_setting( 'network_data_days' ) );
+		$text = '<p>' . __( 'When you send an order request through our WhatsApp or email order form, we store the details you provide (name, phone number, email address, address and note), the products you requested, the page you came from, your IP address and your browser user agent, so we can process and follow up on your request.', 'inquira' ) . '</p>';
+
+		if ( $days ) {
+			/* translators: %d: number of days. */
+			$text .= '<p>' . sprintf( _n( 'The IP address and browser user agent are removed after %d day.', 'The IP address and browser user agent are removed after %d days.', $days, 'inquira' ), $days ) . '</p>';
+		}
+
+		wp_add_privacy_policy_content( 'Inquira', wp_kses_post( $text ) );
 	}
 
 	/**
