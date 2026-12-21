@@ -2273,6 +2273,24 @@ test(
 	}
 );
 
+test(
+	'Old submissions lose only their IP address and user agent',
+	function () {
+		$repository = new Repository();
+		$old        = $repository->insert( sample_data() );
+		$new        = $repository->insert( sample_data() );
+		$GLOBALS['wpdb']->pdo->exec( "UPDATE wp_inquira_submissions SET created_at = '2020-01-01 00:00:00' WHERE id = {$old}" );
+
+		same( 1, $repository->clear_network_data( '2024-01-01 00:00:00' ) );
+		same( 0, $repository->clear_network_data( '2024-01-01 00:00:00' ), 'already cleared' );
+
+		same( '', $repository->get( $old )->ip_address );
+		same( '', $repository->get( $old )->user_agent );
+		same( 'Budi', $repository->get( $old )->name );
+		ok( '' !== $repository->get( $new )->ip_address, 'recent submission keeps its IP address' );
+	}
+);
+
 $results = $GLOBALS['inquira_results'];
 
 echo "\n" . $results['pass'] . ' passed, ' . count( $results['fail'] ) . " failed\n";

@@ -148,6 +148,23 @@ class Repository {
 	}
 
 	/**
+	 * Clear the IP address and user agent of submissions older than a date.
+	 *
+	 * The rest of the submission is kept, so the shop can still follow up.
+	 *
+	 * @param string $before_gmt GMT date in MySQL format.
+	 * @return int Number of submissions cleared.
+	 */
+	public function clear_network_data( $before_gmt ) {
+		global $wpdb;
+
+		$table = inquira_table( 'submissions' );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is internal.
+		return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET ip_address = '', user_agent = '' WHERE created_at < %s AND ( ip_address <> '' OR user_agent <> '' )", (string) $before_gmt ) );
+	}
+
+	/**
 	 * Query submissions.
 	 *
 	 * @param array $args Args.
