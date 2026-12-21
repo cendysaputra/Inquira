@@ -288,6 +288,7 @@ class WC_Order {
 }
 
 class Inquira_Test_Wpdb {
+	public $locks       = array();
 	public $prefix      = 'wp_';
 	public $options     = 'wp_options';
 	public $insert_id   = 0;
@@ -304,6 +305,25 @@ class Inquira_Test_Wpdb {
 	public function reset() {
 		$this->pdo = new PDO( 'sqlite::memory:' );
 		$this->pdo->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION );
+		$this->locks = array();
+		$create      = method_exists( $this->pdo, 'createFunction' ) ? 'createFunction' : 'sqliteCreateFunction';
+		$locks       = &$this->locks;
+		$this->pdo->$create(
+			'GET_LOCK',
+			function ( $name ) use ( &$locks ) {
+				$locks[] = 'get:' . $name;
+				return 1;
+			},
+			2
+		);
+		$this->pdo->$create(
+			'RELEASE_LOCK',
+			function ( $name ) use ( &$locks ) {
+				$locks[] = 'release:' . $name;
+				return 1;
+			},
+			1
+		);
 		$this->pdo->exec(
 			'CREATE TABLE wp_inquira_submissions (
 				id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NULL, user_id INTEGER NULL,

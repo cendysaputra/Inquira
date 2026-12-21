@@ -2314,6 +2314,27 @@ test(
 	}
 );
 
+test(
+	'Reserving a submission checks and counts under one lock',
+	function () {
+		option( 'rate_limit_max', 2 );
+		$limiter = new RateLimiter();
+
+		same( true, $limiter->reserve( '1.1.1.1' ) );
+		same( true, $limiter->reserve( '1.1.1.1' ) );
+		same( false, $limiter->reserve( '1.1.1.1' ), 'third is over the limit' );
+
+		$limiter->release( '1.1.1.1' );
+		same( true, $limiter->reserve( '1.1.1.1' ), 'released count is free again' );
+		same( true, $limiter->reserve( '' ), 'no IP is never limited' );
+
+		$locks = $GLOBALS['wpdb']->locks;
+		same( 8, count( $locks ) );
+		ok( 0 === strpos( $locks[0], 'get:inquira_' ), 'lock taken first' );
+		same( 'release:' . substr( $locks[0], 4 ), $locks[1], 'same lock released' );
+	}
+);
+
 $results = $GLOBALS['inquira_results'];
 
 echo "\n" . $results['pass'] . ' passed, ' . count( $results['fail'] ) . " failed\n";
