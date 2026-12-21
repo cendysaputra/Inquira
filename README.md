@@ -63,12 +63,14 @@ Semua ada di **WooCommerce → Settings → Inquira**.
 | Button label | Label tombol saat WhatsApp dan Email sama-sama aktif. Kalau hanya satu channel aktif, dipakai label channel tersebut. |
 | Checkout mode | `Alternative`: tombol Inquira tampil di samping checkout biasa. `Replace`: checkout bawaan disembunyikan, order hanya lewat Inquira. |
 | Button placement | Lokasi tombol otomatis: single product, cart, checkout, mini cart. Mendukung cart/checkout klasik maupun block. |
-| Create WooCommerce order | Buat order WooCommerce untuk setiap submission. |
+| Create WooCommerce order | Buat order WooCommerce untuk setiap submission. Nyalakan juga Turnstile, karena tanpa Turnstile spam ikut jadi order. Halaman Inquira menampilkan peringatan selama kombinasi ini aktif. |
 | Initial order status | Status awal order, default `Awaiting confirmation` (`wc-inquira-pending`). Stok baru berkurang saat order jadi Processing/Completed, bukan saat submission masuk. |
 | Sync converted status | Saat submission ditandai *Converted*, order terkait otomatis jadi *Processing*. |
 | Empty cart after submit | Kosongkan cart setelah submit dari cart. |
 | Thank-you page | Halaman terima kasih kalau WhatsApp tidak aktif. Kosongkan untuk menampilkan pesan di dalam form. |
 | Delete data on uninstall | Hapus tabel dan setting saat plugin dihapus. Default mati; deactivate tidak pernah menghapus data. |
+
+Saat plugin dinonaktifkan, order yang masih berstatus `Awaiting confirmation` dipindah ke **On hold**, supaya tetap terlihat di daftar order WooCommerce.
 
 ### WhatsApp
 
@@ -105,7 +107,8 @@ Aturan yang tidak bisa dimatikan:
 - **Rate limit**: maksimal N submission per IP dalam X menit (default 5 per 10 menit).
 - **Visitor IP source**: dari mana IP visitor dibaca untuk rate limit. Default **Direct connection** (`REMOTE_ADDR`), yang tidak bisa dipalsukan. Kalau situs di belakang **Cloudflare** atau reverse proxy, ganti ke opsi yang sesuai. Kalau tidak diganti, semua visitor terbaca dengan IP proxy yang sama dan bisa saling kena rate limit.
 - **Batas panjang input**: nama/email/perusahaan 190, nomor 30, alamat 1000, catatan 2000 karakter.
-- **Cloudflare Turnstile**: opsional, isi site key dan secret key.
+- **Cloudflare Turnstile**: opsional, isi site key dan secret key. Sangat disarankan kalau **Create WooCommerce order** aktif.
+- **Keep IP address and user agent (days)**: setelah N hari, IP dan user agent dihapus dari submission (data lain tetap). Default `0` = disimpan terus. Dijalankan sekali sehari lewat WP-Cron.
 
 ### Shortcodes
 
@@ -241,13 +244,15 @@ Atur lewat CSS custom properties, misalnya di CSS tema:
 | `inquira_phone_country_code` | `$code` | Kode negara normalisasi nomor, default `62` |
 | `inquira_client_ip` | `$ip` | Sumber IP untuk rate limit (mis. di belakang proxy) |
 | `inquira_locate_template` | `$path, $name` | Ganti lokasi template |
+| `inquira_product_available` | `$bool, $product` | Tolak produk tertentu yang diminta lewat ID (mis. produk katalog tersembunyi) |
 
 ## Keamanan dan privasi
 
 - Nonce di setiap request AJAX dan aksi admin; halaman admin butuh capability `manage_woocommerce`.
 - Semua input disanitasi, semua output di-escape, semua query lewat `$wpdb->prepare()`.
 - Kompatibel HPOS; order hanya diakses lewat CRUD WooCommerce.
-- Terintegrasi dengan alat export/erase data pribadi WordPress (**Tools → Export/Erase Personal Data**).
+- Terintegrasi dengan alat export/erase data pribadi WordPress (**Tools → Export/Erase Personal Data**). Pencarian memakai email dan akun user dengan email itu. Nomor HP sengaja tidak dipakai, karena siapa pun bisa mengetik nomor orang lain; submission WhatsApp tamu tanpa email dihapus manual dari dashboard.
+- Rate limit dihitung di bawah named lock MySQL, jadi request paralel dari visitor yang sama tidak bisa lolos bersamaan.
 
 ## Isi repo
 
